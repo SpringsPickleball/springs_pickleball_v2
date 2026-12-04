@@ -202,7 +202,7 @@
       <div class="league-picker-result" id="leaguePickerResult" aria-live="polite">
         <span>Selected league</span>
         <strong>Choose a division above</strong>
-        <small>Non-members $110 · Flex $80 · Unlimited $55 · Unlimited+ free</small>
+        <small>Non-members $110 · Flex $80 · Unlimited $55 · Ultimate free</small>
       </div>
       <a href="#" class="btn league-picker-cta disabled" id="leagueRegisterButton" aria-disabled="true">Register Selected League</a>
     </div>
@@ -303,7 +303,7 @@
       const option = select.options[select.selectedIndex];
       const href = option.value;
       if (!href) {
-        result.innerHTML = '<span>Selected league</span><strong>Choose a division above</strong><small>Non-members $110 &middot; Flex $80 &middot; Unlimited $55 &middot; Unlimited+ free</small>';
+        result.innerHTML = '<span>Selected league</span><strong>Choose a division above</strong><small>Non-members $110 &middot; Flex $80 &middot; Unlimited $55 &middot; Ultimate free</small>';
         button.href = '#';
         button.removeAttribute('target');
         button.classList.add('disabled');

@@ -29,6 +29,35 @@ const PLANS = {
       'Access to both Springs Pickleball locations',
       'Upgrade to Flex or Unlimited any time',
     ],
+    stats: [
+      ['Advance booking', '3 days'],
+      ['Open play', 'Guest rate'],
+      ['Court rentals', 'Guest rate'],
+      ['Leagues & tournaments', 'Full price'],
+    ],
+    includes: [
+      ['No monthly dues', 'No monthly membership dues.'],
+      ['Pay as you play', 'Pay standard guest rates for courts and open play.'],
+      ['3-day advance booking', '3-day advance booking access.'],
+      ['Both locations', 'Access to both Springs Pickleball locations.'],
+      ['Upgrade any time', 'Upgrade to Flex or Unlimited any time.'],
+    ],
+    example: {
+      label: 'Example: Guest play',
+      value: '$128',
+      unit: '/mo',
+      text: '<strong>8 open plays a month</strong> at the standard guest rate comes to $128. The same month on Flex is $103 with dues included.',
+    },
+    upsell: {
+      to: 'flex',
+      points: [
+        '<strong>50% off</strong> court rentals and open play',
+        '<strong>7-day</strong> advance registration, up from 3 days',
+        'Discounts on leagues and Springs Pickleball-run tournaments',
+        'From <strong>$39 / month</strong> on an annual membership',
+      ],
+    },
+    policies: ['everyone', 'cancellations', 'upgrading', 'juniors', 'onCourt', 'notAllowed'],
   },
   flex: {
     name: 'Flex',
@@ -49,6 +78,38 @@ const PLANS = {
       'Free access to dink room, gym, and shower rooms',
       'Discounts on leagues and Springs Pickleball-run tournaments',
     ],
+    stats: [
+      ['Advance booking', '7 days'],
+      ['Open play', '50% off'],
+      ['Court rentals', '50% off'],
+      ['Leagues & tournaments', 'Discounted'],
+    ],
+    includes: [
+      ['50% off play', '50% off court rentals and open play.'],
+      ['7-day advance registration', '7-day advance registration for prime open play and court spots.'],
+      ['Paddle perks', 'Free paddle demos and 10% account credit on paddle purchases.'],
+      ['Club amenities', 'Free access to dink room, gym, and shower rooms.'],
+      ['Event discounts', 'Discounts on leagues and Springs Pickleball-run tournaments.'],
+      ['Both locations', 'Access to both Springs Pickleball locations.'],
+    ],
+    example: {
+      label: 'Savings vs Free Guest',
+      value: '$25',
+      unit: '/mo',
+      text: '<strong>8 open plays a month:</strong> $128 as a Guest. On Flex it is $64 in play plus $39 dues, $103 in all. Flex pays for itself from <strong>5 open plays a month</strong>.',
+    },
+    upsell: {
+      to: 'unlimited',
+      points: [
+        '<strong>Free</strong> open play sessions and doubles court rentals',
+        '<strong>9-day</strong> advance reservations, up from 7 days',
+        '<strong>50% off</strong> Springs Pickleball leagues and tournaments',
+        'Children under 18 receive Flex rates',
+        'Guest passes included',
+        'From <strong>$119 / month</strong> on an annual membership',
+      ],
+    },
+    policies: ['billing', 'annual', 'monthToMonthFlex', 'changes', 'cancellations', 'healthPause'],
   },
   unlimited: {
     name: 'Unlimited',
@@ -71,16 +132,48 @@ const PLANS = {
       'Free drilling and singles time when courts are available',
       '50% off Springs Pickleball leagues and tournaments',
     ],
+    stats: [
+      ['Advance booking', '9 days'],
+      ['Open play', 'Free'],
+      ['Doubles rentals', 'Free'],
+      ['Leagues & tournaments', '50% off'],
+    ],
+    includes: [
+      ['Doubles court rentals', 'Free court rentals for doubles play, with 9-day advance reservations.'],
+      ['Open play', 'Free standard two-hour open play sessions, subject to registration and eligibility.'],
+      ['Singles & drilling', 'Free drilling and singles time when courts are available.'],
+      ['Leagues & tournaments', '50% off Springs Pickleball leagues and tournaments.'],
+      ['Family & network access', 'Children under 18 receive Flex rates; access to both East and West locations.'],
+      ['Guest passes', 'Guest passes included.'],
+    ],
+    primeTime: true,
+    programming: 'Paddle Up typically runs 2.5–3 hours and is separately priced at a discounted member rate. Late cancellations within four hours and no-shows may incur a $10 fee. Verified sessions require the applicable rating; staff cannot override eligibility.',
+    example: {
+      label: 'Savings vs Flex',
+      value: '$16',
+      unit: '/mo',
+      text: '<strong>12 open plays a month:</strong> $135 on Flex with dues, $119 on Unlimited. Unlimited is ahead from <strong>11 open plays a month</strong>, before free court rentals and 50% off leagues.',
+    },
+    upsell: {
+      to: 'ultimate',
+      points: [
+        '<strong>Free</strong> Springs leagues and tournaments, up from 50% off',
+        '<strong>Free</strong> ball machine',
+        '<strong>10-day</strong> advance reservations, up from 9 days',
+        '<strong>$159 / month</strong> on an annual membership',
+      ],
+    },
+    policies: ['billing', 'annual', 'dailyPlay', 'changes', 'cancellations'],
   },
-  unlimited_plus: {
-    name: 'Unlimited+',
+  ultimate: {
+    name: 'Ultimate',
     variants: {
       single: {
-        annual: { name: 'Unlimited+ Annual Membership', amount: 159, label: '/mo', billingText: 'annual membership' },
+        annual: { name: 'Ultimate Annual Membership', amount: 159, label: '/mo', billingText: 'annual membership' },
       },
       couples: {},
     },
-    description: 'The ultimate membership with free open play, court rentals, Springs leagues and tournaments, and guest passes.',
+    description: 'Our top membership, with free open play, court rentals, Springs leagues and tournaments, and guest passes.',
     perks: [
       'Free open play and court rentals for doubles play',
       'Free Springs leagues and tournaments',
@@ -88,8 +181,75 @@ const PLANS = {
       '10-day advance reservations',
       'Guest passes included',
     ],
+    stats: [
+      ['Advance booking', '10 days'],
+      ['Open play', 'Free'],
+      ['Doubles rentals', 'Free'],
+      ['Leagues & tournaments', 'Free'],
+    ],
+    includes: [
+      ['Free play', 'Free open play and court rentals for doubles play.'],
+      ['Free leagues & tournaments', 'Free Springs leagues and tournaments.'],
+      ['Free ball machine', 'Free ball machine.'],
+      ['10-day advance reservations', '10-day advance reservations, the earliest booking window.'],
+      ['Guest passes', 'Guest passes included.'],
+      ['Both locations', 'Access to both Springs Pickleball locations.'],
+    ],
+    primeTime: true,
+    example: {
+      label: 'Savings vs Unlimited',
+      value: '$120',
+      unit: '/yr',
+      text: '<strong>8 leagues and 4 tournaments a year:</strong> $600 in entry fees on Unlimited at 50% off. On Ultimate they are free for $480 more a year in dues. Ultimate is ahead once those fees pass <strong>$480 a year</strong>, before the free ball machine.',
+    },
+    adds: 'Free Springs leagues and tournaments (50% off on Unlimited), free ball machine, and 10-day advance reservations.',
+    policies: ['billing', 'annual', 'dailyPlay', 'changes', 'cancellations'],
   },
 };
+
+const PLAN_ORDER = ['guest', 'flex', 'unlimited', 'ultimate'];
+
+// Key policies, shown in each plan's details. Summary only; the full terms live in CourtReserve.
+const POLICIES = {
+  billing: ['Billing', 'your card is charged for the first month at sign-up, then at the start of each month for dues plus any court, event or pro shop charges.'],
+  annual: ['Annual memberships', 'one year, paid monthly, renewing automatically unless canceled before the next billing year. No refunds or proration of fees already paid.'],
+  monthToMonthFlex: ['Month-to-month Flex', 'can be canceled or paused at any time, in one-month increments. A paused or canceled membership changes to Guest.'],
+  changes: ['Changes', 'upgrade any time. Downgrade or cancel at the end of your annual commitment.'],
+  cancellations: ['Court and event cancellations', 'refunded as account credit when canceled at least 24 hours ahead (more notice for clinics and tournaments). No refund for no-shows.'],
+  healthPause: ['Health pause', "with a physician's written verification, a membership can be extended at no charge for up to three months."],
+  dailyPlay: ['Daily play', 'one open play a day or up to 2 hours of reserved court time, with more available at the top of the hour when there is space.'],
+  everyone: ['Everyone on court', 'these policies apply to members and guests, and a signed Waiver and Release of Liability is required.'],
+  upgrading: ['Upgrading', 'a Guest membership can be changed to a paid membership at any time.'],
+  juniors: ['Juniors', 'minimum age on court is 7. Juniors under 13 need a parent or legal guardian supervising unless with Springs Pickleball coaching staff.'],
+  onCourt: ['On court', 'shirt and non-marking court shoes required.'],
+  notAllowed: ['Not allowed', 'outside alcohol, outside speakers, or coaching by outside instructors.'],
+};
+
+const EXAMPLE_FOOTNOTE = 'Example uses standard rates: $16 open play, $120 league, $60 tournament.';
+const POLICY_FOOTNOTE = 'Summary only. The full Policies, Terms and Conditions, and Membership Agreement are in the Springs Pickleball CourtReserve app.';
+
+// Compare-at-a-glance table. Cells: string, true (included), or null (not included).
+// Pricing rows are built from PLANS so prices only live in one place.
+const COMPARE = [
+  { section: 'Pricing' },
+  { label: 'Annual membership', cells: plan => priceCell(plan, 'single', 'annual') },
+  { label: 'Month-to-month (no annual contract)', cells: plan => plan === PLANS.guest ? null : priceCell(plan, 'single', 'monthly') },
+  { label: 'Couples annual membership', cells: plan => plan === PLANS.guest ? null : priceCell(plan, 'couples', 'annual', true) },
+  { section: 'Booking & court time' },
+  { label: 'Access to both locations, East + West', cells: [true, true, true, true] },
+  { label: 'Advance booking window', cells: ['3 days', '7 days', '9 days', '10 days'] },
+  { label: 'Open play', cells: ['Guest rate', '50% off', 'Free', 'Free'] },
+  { label: 'Doubles court rentals', cells: ['Guest rate', '50% off', 'Free', 'Free'] },
+  { label: 'Free singles & drilling time when courts are available', cells: [null, null, true, true] },
+  { section: 'Leagues & tournaments' },
+  { label: 'Springs leagues & Springs-run tournaments', cells: ['Full price', 'Member discount', '50% off', 'Free'] },
+  { section: 'Extras' },
+  { label: 'Free dink room, gym & shower room access', cells: [null, true, true, true] },
+  { label: 'Free paddle demos + 10% account credit on paddle purchases', cells: [null, true, true, true] },
+  { label: 'Children under 18 receive Flex rates', cells: [null, null, true, true] },
+  { label: 'Free ball machine', cells: [null, null, null, true] },
+  { label: 'Guest passes included', cells: [null, null, true, true] },
+];
 
 const GUEST_RATES = {
   openPlay: 16,        // regular rate per 2-hr session; prime-time rate is $20
@@ -166,12 +326,17 @@ function trackCalculatorStarted(source) {
   });
 }
 
+function statsHtml(plan) {
+  return `<dl class="plan-stats">${plan.stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+}
+
 function renderPlans() {
   const grid = document.getElementById('plan-grid');
   if (!grid) return;
   grid.innerHTML = '';
 
-  Object.entries(PLANS).forEach(([key, plan]) => {
+  PLAN_ORDER.forEach(key => {
+    const plan = PLANS[key];
     const variant = planVariant(plan);
     if (!variant) return;
 
@@ -182,8 +347,10 @@ function renderPlans() {
       <div class="price">${money(variant.amount)}<small>${variant.label}</small></div>
       ${variant?.name ? `<p class="plan-variant">${variant.name}</p>` : ''}
       ${variant?.billingText ? `<p class="plan-note">${variant.billingText}</p>` : ''}
+      ${statsHtml(plan)}
       ${plan.description ? `<p>${plan.description}</p>` : ''}
       <ul>${plan.perks.map(p => `<li>${p}</li>`).join('')}</ul>
+      <button type="button" class="plan-details-btn" data-plan-details="${key}">See full details &amp; policies <span aria-hidden="true">&rarr;</span></button>
       <div class="plan-ctas">
         <a href="${SIGNUP.west}" class="btn" target="_blank" rel="noopener">Join at West</a>
         <a href="${SIGNUP.east}" class="btn" target="_blank" rel="noopener">Join at East</a>
@@ -200,8 +367,196 @@ function renderPlans() {
         });
       });
     });
+    // Clicking anywhere on the card (other than a link or button) opens its details.
+    el.addEventListener('click', e => {
+      if (e.target.closest('a, button:not(.plan-details-btn)')) return;
+      openPlanDetails(key, e.target.closest('.plan-details-btn') ? 'card_button' : 'card');
+    });
     grid.appendChild(el);
   });
+}
+
+// ---------------------------------------------------------------
+// Compare at a glance
+// ---------------------------------------------------------------
+
+function priceCell(plan, party, billing, showNormal = false) {
+  const variant = plan.variants[party]?.[billing];
+  if (!variant) return null;
+  if (variant.amount === 0) return '$0';
+  const normal = showNormal && /^normally /.test(variant.billingText || '')
+    ? `<small>${variant.billingText.replace('/mo', ' / mo')}</small>`
+    : '';
+  return `$${variant.amount} / mo${normal}`;
+}
+
+function compareCell(value) {
+  if (value === true) return '<span class="cmp-yes" role="img" aria-label="Included"></span>';
+  if (value === null || value === undefined) return '<span class="cmp-no" aria-label="Not included">&ndash;</span>';
+  return value;
+}
+
+function renderCompare() {
+  const wrap = document.getElementById('compare-table');
+  if (!wrap) return;
+  const plans = PLAN_ORDER.map(k => PLANS[k]);
+  const head = PLAN_ORDER.map((key, i) => {
+    const plan = plans[i];
+    const from = key === 'guest' ? '$0 / visit' : `${key === 'ultimate' ? '' : 'from '}$${plan.variants.single.annual.amount} / mo`;
+    return `<th scope="col" class="cmp-${key}${plan.featured ? ' cmp-featured' : ''}">
+      <button type="button" data-plan-details="${key}">${plan.name}<small>${from}</small></button>
+    </th>`;
+  }).join('');
+  const body = COMPARE.map(row => {
+    if (row.section) return `<tr class="cmp-section"><th scope="rowgroup" colspan="5">${row.section}</th></tr>`;
+    const cells = typeof row.cells === 'function' ? plans.map(row.cells) : row.cells;
+    return `<tr><th scope="row">${row.label}</th>${cells.map((c, i) =>
+      `<td class="${plans[i].featured ? 'cmp-featured' : ''}">${compareCell(c)}</td>`).join('')}</tr>`;
+  }).join('');
+  wrap.innerHTML = `<table class="compare-table">
+    <caption class="sr-only">Membership comparison</caption>
+    <thead><tr><td></td>${head}</tr></thead>
+    <tbody>${body}</tbody>
+  </table>`;
+  wrap.querySelectorAll('[data-plan-details]').forEach(btn => {
+    btn.addEventListener('click', () => openPlanDetails(btn.dataset.planDetails, 'compare_table'));
+  });
+}
+
+// ---------------------------------------------------------------
+// Plan details modal (linkable via memberships.html#flex, #ultimate, ...)
+// ---------------------------------------------------------------
+
+function detailPriceBoxes(key, plan) {
+  if (key === 'guest') {
+    return `<div class="pd-price"><strong>$0<small>/ visit</small></strong><span>No monthly dues</span></div>`;
+  }
+  const single = plan.variants.single;
+  const couples = plan.variants.couples?.annual;
+  const box = (label, amount, sub, foot, hot) => `
+    <div class="pd-price${hot ? ' hot' : ''}">
+      ${label ? `<em>${label}</em>` : ''}
+      <strong>$${amount}<small>/ mo</small></strong>
+      <span>${sub}</span>
+      ${foot ? `<p>${foot}</p>` : ''}
+    </div>`;
+  return [
+    box(couples ? 'Single' : '', single.annual.amount, 'Annual membership',
+      single.monthly ? `Month-to-month: <b>$${single.monthly.amount} / mo</b>` : ''),
+    couples ? box('Couples', couples.amount, 'Annual membership',
+      couples.billingText ? couples.billingText.replace(/^normally (.*)\/mo$/, 'Normally <b>$1 / mo</b>') : '', true) : '',
+  ].join('');
+}
+
+function renderPlanDetails(key) {
+  const plan = PLANS[key];
+  const up = plan.upsell ? PLANS[plan.upsell.to] : null;
+  return `
+    <header class="pd-head">
+      <button type="button" class="pd-close" data-pd-close aria-label="Close">&times;</button>
+      <div class="pd-head-copy">
+        <span class="pd-eyebrow">Springs Pickleball Membership</span>
+        <h2 id="planModalTitle">${plan.name}</h2>
+        <p>${plan.description}</p>
+      </div>
+      <div class="pd-prices">${detailPriceBoxes(key, plan)}</div>
+    </header>
+    <div class="pd-body">
+      ${statsHtml(plan).replace('plan-stats', 'plan-stats pd-stats')}
+
+      <h3 class="pd-h">Your membership includes</h3>
+      <div class="pd-includes">
+        ${plan.includes.map(([t, d]) => `<div><h4>${t}</h4><p>${d}</p></div>`).join('')}
+      </div>
+
+      ${plan.primeTime || plan.programming ? `<div class="pd-two${plan.primeTime && plan.programming ? '' : ' single'}">
+        ${plan.primeTime ? `<section>
+          <h3 class="pd-h">Court access &amp; prime time</h3>
+          <span class="pd-pill">Monday&ndash;Friday &middot; 5 PM to close</span>
+          <p><strong>Winter months:</strong> prime time can also include mornings, 10 AM&ndash;12 PM.</p>
+          <p>Advance reservations extending into prime time require four players to avoid additional court rental fees. Complimentary singles or drilling can be accommodated if a court remains available one hour before the requested time. Other high-demand periods may limit advance singles or drilling reservations.</p>
+        </section>` : ''}
+        ${plan.programming ? `<section>
+          <h3 class="pd-h">Programming &amp; cancellations</h3>
+          <p>${plan.programming}</p>
+        </section>` : ''}
+      </div>` : ''}
+
+      <div class="pd-example">
+        <div class="pd-example-num"><span>${plan.example.label}</span><strong>${plan.example.value}<small>${plan.example.unit}</small></strong></div>
+        <div class="pd-example-copy"><p>${plan.example.text}</p><p class="pd-fine">${EXAMPLE_FOOTNOTE}</p></div>
+      </div>
+
+      ${up ? `<div class="pd-upsell">
+        <div><span>Want more?</span><h3>Step up to <em>${up.name}</em></h3>
+          <button type="button" class="pd-upsell-link" data-plan-details="${plan.upsell.to}">See ${up.name} details &rarr;</button></div>
+        <ul>${plan.upsell.points.map(p => `<li>${p}</li>`).join('')}</ul>
+      </div>` : ''}
+      ${plan.adds ? `<div class="pd-upsell pd-adds"><p><strong>What ${plan.name} adds</strong> ${plan.adds}</p></div>` : ''}
+
+      <h3 class="pd-h">Key policies</h3>
+      <ul class="pd-policies">
+        ${plan.policies.map(id => `<li><strong>${POLICIES[id][0]}:</strong> ${POLICIES[id][1]}</li>`).join('')}
+      </ul>
+      <p class="pd-fine">${POLICY_FOOTNOTE}</p>
+
+      <div class="pd-footer">
+        <p>Questions? Contact the front desk or <a href="contact.html">get in touch</a>. Your membership agreement and applicable event terms govern specific benefits and fees.</p>
+        <div class="plan-ctas">
+          <a href="${SIGNUP.west}" class="btn" target="_blank" rel="noopener" data-pd-join="west">Join at West</a>
+          <a href="${SIGNUP.east}" class="btn" target="_blank" rel="noopener" data-pd-join="east">Join at East</a>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function openPlanDetails(key, source = 'link') {
+  const dialog = document.getElementById('planModal');
+  const body = document.getElementById('planModalBody');
+  if (!dialog || !body || !PLANS[key]) return;
+
+  body.innerHTML = renderPlanDetails(key);
+  body.scrollTop = 0;
+  dialog.dataset.plan = key;
+  body.querySelectorAll('[data-pd-close]').forEach(b => b.addEventListener('click', () => dialog.close()));
+  body.querySelectorAll('[data-plan-details]').forEach(b => {
+    b.addEventListener('click', () => openPlanDetails(b.dataset.planDetails, 'upsell'));
+  });
+  body.querySelectorAll('[data-pd-join]').forEach(link => {
+    link.addEventListener('click', () => {
+      trackMembershipEvent('membership_plan_cta_clicked', {
+        plan_key: key,
+        plan_name: PLANS[key].name,
+        source: 'details_modal',
+        location: link.dataset.pdJoin,
+      });
+    });
+  });
+
+  if (!dialog.open) {
+    dialog.showModal();
+    document.body.style.overflow = 'hidden';
+  }
+  if (location.hash !== `#${key}`) history.replaceState(null, '', `#${key}`);
+  trackMembershipEvent('membership_details_opened', { plan_key: key, plan_name: PLANS[key].name, source });
+}
+
+function bindPlanModal() {
+  const dialog = document.getElementById('planModal');
+  if (!dialog) return;
+  // Clicking the backdrop (the dialog element itself, outside the panel) closes it.
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => {
+    document.body.style.overflow = '';
+    if (PLANS[location.hash.slice(1)]) history.replaceState(null, '', location.pathname + location.search);
+  });
+  const fromHash = () => {
+    const key = location.hash.slice(1);
+    if (PLANS[key]) openPlanDetails(key, 'url_hash');
+  };
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
 }
 
 // ---------------------------------------------------------------
@@ -288,19 +643,19 @@ function calculate() {
     { key: 'unlimited', name: PLANS.unlimited.variants[party].annual.name || PLANS.unlimited.name, total: unlimitedTotal, dues: unlimitedMembership, usage: unlimitedUsage, includedValue: 0, benefitRank: 2 },
   ];
 
-  const plusMembership = planAnnualCost(PLANS.unlimited_plus, 'annual', party);
-  if (plusMembership !== null) {
-    const plusUsage = adultYearlyClinics * GUEST_RATES.clinic;
-    const plusIncludedValue =
+  const ultimateMembership = planAnnualCost(PLANS.ultimate, 'annual', party);
+  if (ultimateMembership !== null) {
+    const ultimateUsage = adultYearlyClinics * GUEST_RATES.clinic;
+    const ultimateIncludedValue =
       adultYearlyLeagues * GUEST_RATES.league +
       adultYearlyTourneys * GUEST_RATES.tournament;
     options.push({
-      key: 'unlimited_plus',
-      name: PLANS.unlimited_plus.variants[party].annual.name || PLANS.unlimited_plus.name,
-      total: plusMembership + plusUsage,
-      dues: plusMembership,
-      usage: plusUsage,
-      includedValue: plusIncludedValue,
+      key: 'ultimate',
+      name: PLANS.ultimate.variants[party].annual.name || PLANS.ultimate.name,
+      total: ultimateMembership + ultimateUsage,
+      dues: ultimateMembership,
+      usage: ultimateUsage,
+      includedValue: ultimateIncludedValue,
       benefitRank: 3,
     });
   }
@@ -323,7 +678,7 @@ function calculate() {
   const bestIncludedMonthly = best.includedValue / 12;
   const monthlySavings = Math.max(0, vsGuest / 12);
   const bestIsMembership = best.key !== 'guest';
-  const bestIncludesFreeFlexKids = kids > 0 && ['unlimited'].includes(best.key);
+  const bestIncludesFreeFlexKids = kids > 0 && ['unlimited', 'ultimate'].includes(best.key);
   const kidsNote = bestIncludesFreeFlexKids
     ? `<p class="calc-kids-note">Under-18 discount: ${kids} kid${kids === 1 ? '' : 's'} ${kids === 1 ? 'gets' : 'get'} Flex rates with no added Flex dues.</p>`
     : '';
@@ -374,7 +729,7 @@ function calculate() {
           return `<li><strong>${o.name}</strong> — ${moneyMonthly(o.total / 12)}/mo${savingsText} <span>(${money(o.total)}/yr)</span></li>`;
         }).join('')}
       </ol>
-      <p class="calc-note">All values are estimates using regular daytime rates; prime-time rates are $20 per open-play session and $40 per court hour. Kids under 18 are noted as a benefit only and are not factored into play or usage cost estimates. Unlimited+ savings includes Springs Pickleball-hosted leagues and tournaments. With Unlimited, kids under 18 get Flex pricing with no added Flex dues. Event pricing may vary.</p>
+      <p class="calc-note">All values are estimates using regular daytime rates; prime-time rates are $20 per open-play session and $40 per court hour. Kids under 18 are noted as a benefit only and are not factored into play or usage cost estimates. Ultimate savings includes Springs Pickleball-hosted leagues and tournaments. With Unlimited or Ultimate, kids under 18 get Flex pricing with no added Flex dues. Event pricing may vary.</p>
     </div>
   `;
   out.style.display = 'block';
@@ -422,7 +777,9 @@ function resetCalculator() {
 
 document.addEventListener('DOMContentLoaded', () => {
   renderPlans();
+  renderCompare();
   bindToggles();
+  bindPlanModal();
   ['calc-openplay', 'calc-court', 'calc-leagues', 'calc-tourneys', 'calc-clinics', 'calc-kids'].forEach(id => {
     const input = document.getElementById(id);
     if (!input) return;
