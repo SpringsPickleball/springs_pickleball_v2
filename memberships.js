@@ -74,7 +74,7 @@ const PLANS = {
     perks: [
       '50% off court rentals and open play',
       '7-day advance registration for prime open play and court spots',
-      'Free paddle demos and 10% account credit on paddle purchases',
+      'Free paddle demos ($5 for premium paddles) and 10% account credit on paddle purchases',
       'Free access to dink room, gym, and shower rooms',
       'Discounts on leagues and Springs Pickleball-run tournaments',
     ],
@@ -87,7 +87,7 @@ const PLANS = {
     includes: [
       ['50% off play', '50% off court rentals and open play.'],
       ['7-day advance registration', '7-day advance registration for prime open play and court spots.'],
-      ['Paddle perks', 'Free paddle demos and 10% account credit on paddle purchases.'],
+      ['Paddle perks', 'Free paddle demos ($5 for premium paddles) and 10% account credit on paddle purchases.'],
       ['Club amenities', 'Free access to dink room, gym, and shower rooms.'],
       ['Event discounts', 'Discounts on leagues and Springs Pickleball-run tournaments.'],
       ['Both locations', 'Access to both Springs Pickleball locations.'],
@@ -143,8 +143,8 @@ const PLANS = {
       ['Open play', 'Free standard two-hour open play sessions, subject to registration and eligibility.'],
       ['Singles & drilling', 'Free drilling and singles time when courts are available.'],
       ['Leagues & tournaments', '50% off Springs Pickleball leagues and tournaments.'],
-      ['Family & network access', 'Children under 18 receive Flex rates; access to both East and West locations.'],
-      ['Guest passes', 'Guest passes included.'],
+      ['Family & guests', 'Children under 18 receive Flex rates. Guest passes included. Access to both East and West locations.'],
+      ['Paddle perks', 'Free paddle demos ($5 for premium paddles) and 10% account credit on paddle purchases.'],
     ],
     primeTime: true,
     programming: 'Paddle Up typically runs 2.5–3 hours and is separately priced at a discounted member rate. Late cancellations within four hours and no-shows may incur a $10 fee. Verified sessions require the applicable rating; staff cannot override eligibility.',
@@ -158,7 +158,8 @@ const PLANS = {
       to: 'ultimate',
       points: [
         '<strong>Free</strong> Springs leagues and tournaments, up from 50% off',
-        '<strong>Free</strong> ball machine',
+        '<strong>Free</strong> ball machine once a week',
+        '<strong>One free clinic</strong> a month, up to $25',
         '<strong>10-day</strong> advance reservations, up from 9 days',
         '<strong>$159 / month</strong> on an annual membership',
       ],
@@ -177,7 +178,8 @@ const PLANS = {
     perks: [
       'Free open play and court rentals for doubles play',
       'Free Springs leagues and tournaments',
-      'Free ball machine',
+      'Free ball machine once a week',
+      'One free clinic a month, up to $25',
       '10-day advance reservations',
       'Guest passes included',
     ],
@@ -190,19 +192,21 @@ const PLANS = {
     includes: [
       ['Free play', 'Free open play and court rentals for doubles play.'],
       ['Free leagues & tournaments', 'Free Springs leagues and tournaments.'],
-      ['Free ball machine', 'Free ball machine.'],
-      ['10-day advance reservations', '10-day advance reservations, the earliest booking window.'],
+      ['Free ball machine', 'Free ball machine once a week.'],
+      ['Free monthly clinic', 'One free clinic a month, up to $25.'],
+      ['10-day advance reservations', 'The earliest booking window.'],
       ['Guest passes', 'Guest passes included.'],
+      ['Paddle perks', 'Free paddle demos ($5 for premium paddles) and 10% account credit on paddle purchases.'],
       ['Both locations', 'Access to both Springs Pickleball locations.'],
     ],
     primeTime: true,
     example: {
       label: 'Savings vs Unlimited',
-      value: '$120',
+      value: '$180',
       unit: '/yr',
-      text: '<strong>8 leagues and 4 tournaments a year:</strong> $600 in entry fees on Unlimited at 50% off. On Ultimate they are free for $480 more a year in dues. Ultimate is ahead once those fees pass <strong>$480 a year</strong>, before the free ball machine.',
+      text: '<strong>4 leagues, 4 tournaments and a clinic every month:</strong> $360 in entry fees at 50% off plus $300 in clinics on Unlimited, $660 in all. On Ultimate they are free for $480 more a year in dues, before the weekly free ball machine.',
+      footnote: 'Example uses standard rates: $120 league, $60 tournament, $25 clinic.',
     },
-    adds: 'Free Springs leagues and tournaments (50% off on Unlimited), free ball machine, and 10-day advance reservations.',
     policies: ['billing', 'annual', 'dailyPlay', 'changes', 'cancellations'],
   },
 };
@@ -215,7 +219,7 @@ const POLICIES = {
   annual: ['Annual memberships', 'one year, paid monthly, renewing automatically unless canceled before the next billing year. No refunds or proration of fees already paid.'],
   monthToMonthFlex: ['Month-to-month Flex', 'can be canceled or paused at any time, in one-month increments. A paused or canceled membership changes to Guest.'],
   changes: ['Changes', 'upgrade any time. Downgrade or cancel at the end of your annual commitment.'],
-  cancellations: ['Court and event cancellations', 'refunded as account credit when canceled at least 24 hours ahead (more notice for clinics and tournaments). No refund for no-shows.'],
+  cancellations: ['Court and event cancellations', 'please cancel at least 24 hours ahead. Canceling within 4 hours of the start time incurs a $10 fee. No refund for no-shows.'],
   healthPause: ['Health pause', "with a physician's written verification, a membership can be extended at no charge for up to three months."],
   dailyPlay: ['Daily play', 'one open play a day or up to 2 hours of reserved court time, with more available at the top of the hour when there is space.'],
   everyone: ['Everyone on court', 'these policies apply to members and guests, and a signed Waiver and Release of Liability is required.'],
@@ -245,9 +249,10 @@ const COMPARE = [
   { label: 'Springs leagues & Springs-run tournaments', cells: ['Full price', 'Member discount', '50% off', 'Free'] },
   { section: 'Extras' },
   { label: 'Free dink room, gym & shower room access', cells: [null, true, true, true] },
-  { label: 'Free paddle demos + 10% account credit on paddle purchases', cells: [null, true, true, true] },
+  { label: 'Free paddle demos ($5 for premium paddles) + 10% account credit on paddle purchases', cells: [null, true, true, true] },
   { label: 'Children under 18 receive Flex rates', cells: [null, null, true, true] },
-  { label: 'Free ball machine', cells: [null, null, null, true] },
+  { label: 'Free ball machine', cells: [null, null, null, 'Once a week'] },
+  { label: 'Free clinic each month (up to $25)', cells: [null, null, null, true] },
   { label: 'Guest passes included', cells: [null, null, true, true] },
 ];
 
@@ -256,8 +261,11 @@ const GUEST_RATES = {
   courtPerHr: 34,      // daytime rate per hour (full court up to 6); prime time is $40
   league: 120,         // per 6-week league
   tournament: 60,      // typical tournament entry
-  clinic: 30,          // per clinic
+  clinic: 25,          // per clinic (standard rate per the Membership Guide)
 };
+
+// Ultimate includes one free clinic a month, worth up to this much.
+const ULTIMATE_CLINIC_CREDIT = 25;
 
 // Flex-member rates for calculator
 const FLEX_RATES = {
@@ -485,7 +493,7 @@ function renderPlanDetails(key) {
 
       <div class="pd-example">
         <div class="pd-example-num"><span>${plan.example.label}</span><strong>${plan.example.value}<small>${plan.example.unit}</small></strong></div>
-        <div class="pd-example-copy"><p>${plan.example.text}</p><p class="pd-fine">${EXAMPLE_FOOTNOTE}</p></div>
+        <div class="pd-example-copy"><p>${plan.example.text}</p><p class="pd-fine">${plan.example.footnote || EXAMPLE_FOOTNOTE}</p></div>
       </div>
 
       ${up ? `<div class="pd-upsell">
@@ -493,7 +501,6 @@ function renderPlanDetails(key) {
           <button type="button" class="pd-upsell-link" data-plan-details="${plan.upsell.to}">See ${up.name} details &rarr;</button></div>
         <ul>${plan.upsell.points.map(p => `<li>${p}</li>`).join('')}</ul>
       </div>` : ''}
-      ${plan.adds ? `<div class="pd-upsell pd-adds"><p><strong>What ${plan.name} adds</strong> ${plan.adds}</p></div>` : ''}
 
       <h3 class="pd-h">Key policies</h3>
       <ul class="pd-policies">
@@ -646,10 +653,13 @@ function calculate() {
 
   const ultimateMembership = planAnnualCost(PLANS.ultimate, 'annual', party);
   if (ultimateMembership !== null) {
-    const ultimateUsage = adultYearlyClinics * GUEST_RATES.clinic;
+    // One free clinic a month (up to ULTIMATE_CLINIC_CREDIT) for each adult on Ultimate.
+    const ultimateClinicCredit = Math.min(clinics, 1) * 12 * adultPlayers * Math.min(GUEST_RATES.clinic, ULTIMATE_CLINIC_CREDIT);
+    const ultimateUsage = adultYearlyClinics * GUEST_RATES.clinic - ultimateClinicCredit;
     const ultimateIncludedValue =
       adultYearlyLeagues * GUEST_RATES.league +
-      adultYearlyTourneys * GUEST_RATES.tournament;
+      adultYearlyTourneys * GUEST_RATES.tournament +
+      ultimateClinicCredit;
     options.push({
       key: 'ultimate',
       name: PLANS.ultimate.variants[party].annual.name || PLANS.ultimate.name,
@@ -730,7 +740,7 @@ function calculate() {
           return `<li><strong>${o.name}</strong> — ${moneyMonthly(o.total / 12)}/mo${savingsText} <span>(${money(o.total)}/yr)</span></li>`;
         }).join('')}
       </ol>
-      <p class="calc-note">All values are estimates using regular daytime rates; prime-time rates are $20 per open-play session and $40 per court hour. Kids under 18 are noted as a benefit only and are not factored into play or usage cost estimates. Ultimate savings includes Springs Pickleball-hosted leagues and tournaments. With Unlimited or Ultimate, kids under 18 get Flex pricing with no added Flex dues. Event pricing may vary.</p>
+      <p class="calc-note">All values are estimates using regular daytime rates; prime-time rates are $20 per open-play session and $40 per court hour. Kids under 18 are noted as a benefit only and are not factored into play or usage cost estimates. Ultimate savings includes Springs Pickleball-hosted leagues and tournaments plus one free clinic a month (up to $25). With Unlimited or Ultimate, kids under 18 get Flex pricing with no added Flex dues. Event pricing may vary.</p>
     </div>
   `;
   out.style.display = 'block';
