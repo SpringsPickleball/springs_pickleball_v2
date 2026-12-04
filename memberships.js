@@ -374,6 +374,7 @@ function renderPlans() {
     });
     grid.appendChild(el);
   });
+  grid.style.setProperty('--plan-count', grid.children.length);
 }
 
 // ---------------------------------------------------------------

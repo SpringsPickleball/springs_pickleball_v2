@@ -2111,9 +2111,12 @@ section.block.alt { background: #f7faf3; border-top: 1px solid #e4ecd9; border-b
 /* ===== Pricing ===== */
 .pricing {
   display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  grid-template-columns: repeat(var(--plan-count, 4), minmax(0, 1fr));
 }
+.pricing .plan { padding: 2rem 1.35rem 1.5rem; }
+.pricing .plan .price { font-size: 2.5rem; }
+.pricing .plan-ctas .btn { min-width: 0; padding: 0.75rem 0.5rem; letter-spacing: 0.04em; }
 .plan {
   background: var(--white);
   border: 1px solid #e4ebe5;
@@ -2130,9 +2133,6 @@ section.block.alt { background: #f7faf3; border-top: 1px solid #e4ecd9; border-b
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem 0.65rem;
-}
-.plan-ultimate {
-  grid-column: 2;
 }
 .plan.featured {
   border-color: var(--main);
@@ -2203,13 +2203,15 @@ section.block.alt { background: #f7faf3; border-top: 1px solid #e4ecd9; border-b
 .plan-ctas { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .plan-ctas .btn { flex: 1; min-width: 110px; padding: 0.75rem 0.8rem; text-align: center; font-size: 0.82rem; }
 
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
   .pricing {
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
   }
-  .plan-ultimate {
-    grid-column: auto;
-  }
+  .pricing .plan { padding: 2.25rem 2rem 2rem; }
+}
+@media (max-width: 640px) {
+  .pricing { grid-template-columns: 1fr; }
 }
 
 /* Plan quick stats (the four quadrants) */
