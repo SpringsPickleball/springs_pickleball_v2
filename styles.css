@@ -2187,6 +2187,43 @@ section.block.alt { background: #f7faf3; border-top: 1px solid #e4ecd9; border-b
   color: var(--muted);
   font-size: 0.88rem;
 }
+.plan-promo {
+  margin: -0.25rem 0 1rem;
+  padding: 0.55rem 0.75rem;
+  background: #fdf1f1;
+  border: 1px solid #f0c9c9;
+  border-left: 4px solid #b3191e;
+  border-radius: 6px;
+  color: #7a1013;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+.plan-promo strong {
+  font-family: var(--font-head);
+  font-weight: 700;
+  color: #b3191e;
+}
+.plan-promo small {
+  display: block;
+  margin-top: 0.15rem;
+  color: #8a5a5b;
+  font-size: 0.76rem;
+}
+
+/* Seasonal promo graphic above the membership toggles */
+.membership-promo-graphic {
+  display: block;
+  max-width: 1060px;
+  margin: 0 auto 2.5rem;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+}
+.membership-promo-graphic[hidden] { display: none; }
+.membership-promo-graphic img {
+  width: 100%;
+  height: auto;
+}
 .empty-plan {
   grid-column: 1 / -1;
 }

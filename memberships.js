@@ -116,11 +116,11 @@ const PLANS = {
     featured: true,
     variants: {
       single: {
-        annual: { name: 'Unlimited Annual Membership', amount: 119, label: '/mo', billingText: 'standard annual rate' },
-        monthly: { name: 'Unlimited Month to Month Membership', amount: 149, label: '/mo', billingText: 'no annual contract' },
+        annual: { name: 'Unlimited Annual Membership', amount: 119, label: '/mo', billingText: 'standard annual rate', promo: '$100 paddle credit' },
+        monthly: { name: 'Unlimited Month to Month Membership', amount: 149, label: '/mo', billingText: 'no annual contract', promo: '$10 off' },
       },
       couples: {
-        annual: { name: 'Couples Unlimited Annual Membership', amount: 229, label: '/mo', billingText: 'normally $238/mo' },
+        annual: { name: 'Couples Unlimited Annual Membership', amount: 229, label: '/mo', billingText: 'normally $238/mo', promo: '$200 paddle credit for two paddles' },
       },
     },
     description: 'Never pay for open play or doubles court rentals, with 9-day advance reservations.',
@@ -170,7 +170,7 @@ const PLANS = {
     name: 'Ultimate',
     variants: {
       single: {
-        annual: { name: 'Ultimate Annual Membership', amount: 159, label: '/mo', billingText: 'annual membership' },
+        annual: { name: 'Ultimate Annual Membership', amount: 159, label: '/mo', billingText: 'annual membership', promo: '$100 paddle credit' },
       },
       couples: {},
     },
@@ -212,6 +212,17 @@ const PLANS = {
 };
 
 const PLAN_ORDER = ['guest', 'flex', 'unlimited', 'ultimate'];
+
+// Christmas Paddle & Membership Special. Variants with a `promo` show it on their
+// card until this date (inclusive). New memberships only, while paddles last.
+const PROMO_END = '2026-12-31';
+const PROMO_END_LABEL = '12/31/26';
+
+function promoActive() {
+  const d = new Date();
+  const today = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+  return today <= PROMO_END;
+}
 
 // Key policies, shown in each plan's details. Summary only; the full terms live in CourtReserve.
 const POLICIES = {
@@ -355,6 +366,7 @@ function renderPlans() {
       <div class="price">${money(variant.amount)}<small>${variant.label}</small></div>
       ${variant?.name ? `<p class="plan-variant">${variant.name}</p>` : ''}
       ${variant?.billingText ? `<p class="plan-note">${variant.billingText}</p>` : ''}
+      ${variant?.promo && promoActive() ? `<p class="plan-promo"><strong>${variant.promo}</strong> until ${PROMO_END_LABEL}<small>New members only, while paddles last</small></p>` : ''}
       ${statsHtml(plan)}
       ${plan.description ? `<p>${plan.description}</p>` : ''}
       <ul>${plan.perks.map(p => `<li>${p}</li>`).join('')}</ul>
