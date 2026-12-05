@@ -44,9 +44,9 @@ const PLANS = {
     ],
     example: {
       label: 'Example: Guest play',
-      value: '$128',
+      value: '$144',
       unit: '/mo',
-      text: '<strong>8 open plays a month</strong> at the standard guest rate comes to $128. The same month on Flex is $103 with dues included.',
+      text: '<strong>8 open plays a month</strong> (4 daytime, 4 evening) at standard guest rates comes to $144. The same month on Flex is $111 with dues included.',
     },
     upsell: {
       to: 'flex',
@@ -85,7 +85,7 @@ const PLANS = {
       ['Leagues & tournaments', 'Discounted'],
     ],
     includes: [
-      ['50% off play', '50% off court rentals and open play.'],
+      ['50% off play', '50% off court rentals and open play: $8 daytime and $10 evening open play.'],
       ['7-day advance registration', '7-day advance registration for prime open play and court spots.'],
       ['Paddle perks', 'Free paddle demos ($5 for premium paddles) and 10% account credit on paddle purchases.'],
       ['Club amenities', 'Free access to dink room, gym, and shower rooms.'],
@@ -94,9 +94,9 @@ const PLANS = {
     ],
     example: {
       label: 'Savings vs Free Guest',
-      value: '$25',
+      value: '$33',
       unit: '/mo',
-      text: '<strong>8 open plays a month:</strong> $128 as a Guest. On Flex it is $64 in play plus $39 dues, $103 in all. Flex pays for itself from <strong>5 open plays a month</strong>.',
+      text: '<strong>8 open plays a month</strong> (4 daytime, 4 evening): $144 as a Guest. On Flex it is $72 in play plus $39 dues, $111 in all. Flex pays for itself from <strong>5 open plays a month</strong>.',
     },
     upsell: {
       to: 'unlimited',
@@ -150,9 +150,9 @@ const PLANS = {
     programming: 'Paddle Up typically runs 2.5–3 hours and is separately priced at a discounted member rate. Late cancellations within four hours and no-shows may incur a $10 fee. Verified sessions require the applicable rating; staff cannot override eligibility.',
     example: {
       label: 'Savings vs Flex',
-      value: '$16',
+      value: '$28',
       unit: '/mo',
-      text: '<strong>12 open plays a month:</strong> $135 on Flex with dues, $119 on Unlimited. Unlimited is ahead from <strong>11 open plays a month</strong>, before free court rentals and 50% off leagues.',
+      text: '<strong>12 open plays a month</strong> (6 daytime at $8, 6 evening at $10): $147 on Flex with dues, $119 on Unlimited. Unlimited is ahead from <strong>10 open plays a month</strong>, before free court rentals and 50% off leagues.',
     },
     upsell: {
       to: 'ultimate',
@@ -240,7 +240,7 @@ const POLICIES = {
   notAllowed: ['Not allowed', 'outside alcohol, outside speakers, or coaching by outside instructors.'],
 };
 
-const EXAMPLE_FOOTNOTE = 'Example uses standard rates: $16 open play, $120 league, $60 tournament.';
+const EXAMPLE_FOOTNOTE = 'Standard guest open play rates: $16 daytime, $20 evening.';
 const POLICY_FOOTNOTE = 'Summary only. The full Policies, Terms and Conditions, and Membership Agreement are in the Springs Pickleball CourtReserve app.';
 
 // Compare-at-a-glance table. Cells: string, true (included), or null (not included).
@@ -268,7 +268,8 @@ const COMPARE = [
 ];
 
 const GUEST_RATES = {
-  openPlay: 16,        // regular rate per 2-hr session; prime-time rate is $20
+  openPlay: 16,        // daytime rate per 2-hr session
+  openPlayEvening: 20, // evening (prime-time) rate per 2-hr session
   courtPerHr: 34,      // daytime rate per hour (full court up to 6); prime time is $40
   league: 120,         // per 6-week league
   tournament: 60,      // typical tournament entry
@@ -281,6 +282,7 @@ const ULTIMATE_CLINIC_CREDIT = 25;
 // Flex-member rates for calculator
 const FLEX_RATES = {
   openPlay: 8,
+  openPlayEvening: 10,
   courtPerHr: 17,
   league: 96,          // ~20% off
   tournament: 48,      // ~20% off
@@ -326,7 +328,8 @@ function trackMembershipEvent(name, props = {}) {
 
 function calculatorInputs() {
   return {
-    open_play_sessions_per_week: inputNumber('calc-openplay'),
+    open_play_sessions_per_week: inputNumber('calc-openplay') + inputNumber('calc-openplay-evening'),
+    evening_open_play_sessions_per_week: inputNumber('calc-openplay-evening'),
     court_hours_per_week: inputNumber('calc-court'),
     leagues_per_year: inputNumber('calc-leagues'),
     tournaments_per_year: inputNumber('calc-tourneys'),
@@ -609,7 +612,9 @@ function calculate() {
   trackCalculatorStarted('calculate_button');
   trackMembershipEvent('membership_calculator_calculate_clicked', calculatorInputs());
 
-  const openPlays = inputNumber('calc-openplay');
+  const dayOpenPlays = inputNumber('calc-openplay');
+  const eveningOpenPlays = inputNumber('calc-openplay-evening');
+  const openPlays = dayOpenPlays + eveningOpenPlays;
   const courtHrs = inputNumber('calc-court');
   const leagues = inputNumber('calc-leagues');
   const tourneys = inputNumber('calc-tourneys');
@@ -620,19 +625,20 @@ function calculate() {
   const adultPlayers = couples ? 2 : 1;
 
   // Weekly events scaled to yearly for paying adult players.
-  const yearlyOpenPlay = openPlays * 52 * adultPlayers;
+  const yearlyDayOpenPlay = dayOpenPlays * 52 * adultPlayers;
+  const yearlyEveningOpenPlay = eveningOpenPlays * 52 * adultPlayers;
   const yearlyCourtHrs = courtHrs * 52 * adultPlayers;
   const yearlyLeagues = leagues * adultPlayers;
   const yearlyTourneys = tourneys * adultPlayers;
   const yearlyClinics = clinics * 12 * adultPlayers;
-  const adultYearlyOpenPlay = openPlays * 52 * adultPlayers;
   const adultYearlyCourtHrs = courtHrs * 52 * adultPlayers;
   const adultYearlyLeagues = leagues * adultPlayers;
   const adultYearlyTourneys = tourneys * adultPlayers;
   const adultYearlyClinics = clinics * 12 * adultPlayers;
 
   const guestYearly =
-    yearlyOpenPlay * GUEST_RATES.openPlay +
+    yearlyDayOpenPlay * GUEST_RATES.openPlay +
+    yearlyEveningOpenPlay * GUEST_RATES.openPlayEvening +
     yearlyCourtHrs * GUEST_RATES.courtPerHr +
     yearlyLeagues * GUEST_RATES.league +
     yearlyTourneys * GUEST_RATES.tournament +
@@ -643,7 +649,8 @@ function calculate() {
 
   const flexMembership = planAnnualCost(PLANS.flex, 'annual', party);
   const flexUsage =
-    adultYearlyOpenPlay * FLEX_RATES.openPlay +
+    yearlyDayOpenPlay * FLEX_RATES.openPlay +
+    yearlyEveningOpenPlay * FLEX_RATES.openPlayEvening +
     adultYearlyCourtHrs * FLEX_RATES.courtPerHr +
     adultYearlyLeagues * FLEX_RATES.league +
     adultYearlyTourneys * FLEX_RATES.tournament +
@@ -752,13 +759,14 @@ function calculate() {
           return `<li><strong>${o.name}</strong> — ${moneyMonthly(o.total / 12)}/mo${savingsText} <span>(${money(o.total)}/yr)</span></li>`;
         }).join('')}
       </ol>
-      <p class="calc-note">All values are estimates using regular daytime rates; prime-time rates are $20 per open-play session and $40 per court hour. Kids under 18 are noted as a benefit only and are not factored into play or usage cost estimates. Ultimate savings includes Springs Pickleball-hosted leagues and tournaments plus one free clinic a month (up to $25). With Unlimited or Ultimate, kids under 18 get Flex pricing with no added Flex dues. Event pricing may vary.</p>
+      <p class="calc-note">All values are estimates. Open play uses $16 daytime and $20 evening guest rates ($8 and $10 on Flex). Court rentals use the regular daytime rate; the prime-time rate is $40 per court hour. Kids under 18 are noted as a benefit only and are not factored into play or usage cost estimates. Ultimate savings includes Springs Pickleball-hosted leagues and tournaments plus one free clinic a month (up to $25). With Unlimited or Ultimate, kids under 18 get Flex pricing with no added Flex dues. Event pricing may vary.</p>
     </div>
   `;
   out.style.display = 'block';
 
   trackMembershipEvent('membership_calculator_used', {
     open_play_sessions_per_week: openPlays,
+    evening_open_play_sessions_per_week: eveningOpenPlays,
     court_hours_per_week: courtHrs,
     leagues_per_year: leagues,
     tournaments_per_year: tourneys,
@@ -777,7 +785,7 @@ function calculate() {
 function resetCalculator() {
   trackMembershipEvent('membership_calculator_reset_clicked', calculatorInputs());
 
-  ['calc-openplay', 'calc-court', 'calc-leagues', 'calc-tourneys', 'calc-clinics', 'calc-kids'].forEach(id => {
+  ['calc-openplay', 'calc-openplay-evening', 'calc-court', 'calc-leagues', 'calc-tourneys', 'calc-clinics', 'calc-kids'].forEach(id => {
     const input = document.getElementById(id);
     if (input) input.value = '0';
   });
@@ -803,7 +811,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderCompare();
   bindToggles();
   bindPlanModal();
-  ['calc-openplay', 'calc-court', 'calc-leagues', 'calc-tourneys', 'calc-clinics', 'calc-kids'].forEach(id => {
+  ['calc-openplay', 'calc-openplay-evening', 'calc-court', 'calc-leagues', 'calc-tourneys', 'calc-clinics', 'calc-kids'].forEach(id => {
     const input = document.getElementById(id);
     if (!input) return;
     input.addEventListener('change', () => {
