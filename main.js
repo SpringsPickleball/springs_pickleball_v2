@@ -435,7 +435,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (el.closest('.app-section')) return 'app_section';
     if (el.closest('.event-card')) return 'event_card';
     if (el.closest('.program-layout')) return 'program_card';
-    if (el.closest('.champion-section')) return 'championship_series';
     if (el.closest('.loc-card')) return 'location_card';
     if (el.closest('.utility-social')) return 'utility_social';
     if (el.closest('.megamenu') || el.closest('.submenu') || el.closest('.book-modal-overlay')) return 'nav';
@@ -462,7 +461,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const value = `${label} ${href}`.toLowerCase();
     if (value.includes('open play') || value.includes('gbt6ftib7o8778')) return 'open_play';
     if (value.includes('clinic') || value.includes('lesson') || value.includes('yjt') || value.includes('qmvl')) return 'clinic_or_lesson';
-    if (value.includes('tournament') || value.includes('springspickleballtournaments.com')) return 'tournament';
+    if (value.includes('tournament')) return 'tournament';
     if (value.includes('dupr') || value.includes('rated')) return 'dupr';
     if (value.includes('social') || value.includes('paddle up')) return 'social';
     if (value.includes('youth')) return 'youth';
@@ -475,7 +474,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (href.includes('publicbookings') && href.includes('tab=explore')) return 'events';
     if (href.includes('publicbookings')) return 'court_booking';
     if (href.includes('Memberships/ViewPublicMembership') || href.includes('Memberships/Public')) return 'membership_signup';
-    if (href.includes('/Events/') || href.includes('/Leagues/') || href.includes('springspickleballtournaments.com')) return 'events';
+    if (href.includes('/Events/') || href.includes('/Leagues/')) return 'events';
     if (href.includes('apps.apple.com')) return 'app_store';
     if (href.includes('play.google.com')) return 'google_play';
     if (href.includes('instagram.com') || href.includes('youtube.com') || href.includes('facebook.com') || href.includes('app.teamreach.com')) return 'social';
@@ -570,8 +569,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (
       href.includes('/Online/Events/') ||
       href.includes('/Online/Leagues/') ||
-      href.includes('tab=explore') ||
-      href.includes('springspickleballtournaments.com')
+      href.includes('tab=explore')
     ) {
       track('event_registration_clicked', {
         location,
