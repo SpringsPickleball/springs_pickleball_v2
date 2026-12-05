@@ -671,3 +671,18 @@ document.addEventListener('DOMContentLoaded', () => {
     sectionEls.forEach(section => sectionIo.observe(section));
   }
 });
+
+// Seasonal holiday theme (snow, string lights). Loads holiday.js only from
+// Dec 1 through Jan 1, so it switches itself off. Preview with ?holiday=on.
+(() => {
+  const me = document.currentScript;
+  if (!me) return;
+  const now = new Date();
+  const inSeason = now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() === 1);
+  const override = new URLSearchParams(window.location.search).get('holiday');
+  if (override === 'off' || (!inSeason && override !== 'on')) return;
+  const s = document.createElement('script');
+  s.src = new URL('holiday.js', me.src).href;
+  s.defer = true;
+  document.head.appendChild(s);
+})();
