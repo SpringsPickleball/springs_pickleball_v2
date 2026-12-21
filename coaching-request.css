@@ -239,7 +239,7 @@
 .cr-rows dd.is-empty { color: #8f9a9c; font-weight: 600; }
 .cr-suggest {
   margin: 1rem 0 0; padding: 0.7rem 0.9rem;
-  background: var(--cr-tint); border-left: 4px solid var(--main); border-radius: 6px;
+  background: var(--cr-tint); border: 1px solid #e3ecb4; border-radius: 6px;
   font-size: 0.9rem; font-weight: 700; line-height: 1.4; color: var(--black);
 }
 .cr-bar { display: none; }

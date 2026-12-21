@@ -685,19 +685,20 @@
     form.setAttribute('aria-busy', 'true');
     let res = null;
     let data = null;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 20000);
     try {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 20000);
       res = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(wireBody(s)),
         signal: ctrl.signal,
       });
-      clearTimeout(timer);
       data = await res.json().catch(() => null);
     } catch (_) {
       res = null;
+    } finally {
+      clearTimeout(timer);
     }
     sending = false;
     submitBtn.disabled = false;
@@ -705,13 +706,21 @@
     form.removeAttribute('aria-busy');
 
     if (res && res.ok && data && data.ok) { showDone(s); return; }
-    if (res && res.status === 400 && data && data.errors) {
-      const leftovers = applyErrors(data.errors, Object.keys(data.errors));
-      if (leftovers.length) showStatus(leftovers.map((k) => data.errors[k]).join(' '));
-      if (!focusFirstError()) status.scrollIntoView({ block: 'center', behavior: prefersReduced() ? 'auto' : 'smooth' });
-      return;
+    if (res && res.status === 400 && data && data.errors && typeof data.errors === 'object') {
+      const keys = Object.keys(data.errors);
+      const leftovers = applyErrors(data.errors, keys);
+      const leftoverText = leftovers.map((k) => data.errors[k]).filter((m) => typeof m === 'string' && m.trim()).join(' ');
+      if (leftoverText) showStatus(leftoverText);
+      const fieldError = $$('[data-cr-for].has-error').some(isShown);
+      if (!fieldError && !leftoverText) showStatus(DONE_FAIL); // never leave the visitor with no feedback
+    } else {
+      showStatus(DONE_FAIL);
     }
-    showStatus(DONE_FAIL);
+    // Put keyboard focus back: the first field with an error, or the send button.
+    if (!focusFirstError()) {
+      submitBtn.focus({ preventScroll: true });
+      status.scrollIntoView({ block: 'center', behavior: prefersReduced() ? 'auto' : 'smooth' });
+    }
   });
 
   // ---------- confirmation ----------
