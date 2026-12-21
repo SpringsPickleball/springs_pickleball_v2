@@ -22,6 +22,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700;800;900&family=Mulish:wght@400;500;600;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700;800;900&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="coaching-request.css">
 <!-- PostHog analytics -->
 <script>
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="Ai Ri init Vi Yi Rr zi Gi Zi capture calculateEventProperties en register register_once register_for_session unregister unregister_for_session sn getFeatureFlag getFeatureFlagPayload getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync an identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty rn Ki createPersonProfile setInternalOrTestUser nn $i hn opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Xi debug Mr tn getPageViewId captureTraceFeedback captureTraceMetric Di".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -282,10 +283,12 @@
     <div class="section-head reveal">
       <span class="eyebrow">Find Your Fit</span>
       <h2>Tell Us About YOU!</h2>
-      <p>We want to learn about you and your pickleball goals. Fill out this quick form and we&rsquo;ll match you with the coach, clinic, or training approach that fits you best. Once we review your responses, our team will reach out to help you get started.</p>
+      <p>Tell us what you&rsquo;re after and where your game is. We&rsquo;ll match you with the coach, clinic, or class that fits, and reach out to get you started.</p>
     </div>
-    <div class="contact-form-embed reveal">
-      <iframe loading="lazy" title="Coaching and lesson inquiry form" src="https://translucent-punishment-2cb.notion.site/ebd//27637c41290980bbbcf7dcfd39ab954b" width="100%" height="600" frameborder="0" allowfullscreen=""></iframe>
+    <div id="cr-root" class="cr-root">
+      <noscript>
+        <p class="cr-noscript">This form needs JavaScript. Reach us directly instead: West at <a href="tel:+17193575454">(719) 357-5454</a> or <a href="mailto:west@springspickleball.com">west@springspickleball.com</a>, East at <a href="tel:+17193575199">(719) 357-5199</a> or <a href="mailto:east@springspickleball.com">east@springspickleball.com</a>.</p>
+      </noscript>
     </div>
   </div>
 </section>
@@ -347,6 +350,7 @@
   </div>
 </div>
 
+<script src="coaching-request.js" defer></script>
 <script src="main.js"></script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
