@@ -177,7 +177,7 @@
           <li>Plates, cups, napkins and utensils included</li>
           <li>Options for bar drinks and instructors</li>
         </ul>
-        <a href="#event-inquiry-form" class="btn">Plan a Party</a>
+        <a href="#event-inquiry-form" class="btn" data-ei-occasion="birthday">Plan a Party</a>
       </article>
 
       <article class="package-card">
@@ -194,7 +194,7 @@
           <li>Silent auction items and sponsors can be added by your nonprofit for additional revenue</li>
           <li>Capacity is up to 60 guests at West and 100 guests at East</li>
         </ul>
-        <a href="#event-inquiry-form" class="btn">Start a Fundraiser</a>
+        <a href="#event-inquiry-form" class="btn" data-ei-occasion="fundraiser">Start a Fundraiser</a>
       </article>
 
       <article class="package-card">
@@ -210,7 +210,7 @@
           <li>Drinks must be purchased, but outside catering can be done</li>
         </ul>
         <p class="package-note">Use this format for company outings, school groups, clubs, private tournaments, or custom group events.</p>
-        <a href="#event-inquiry-form" class="btn">Request Rental</a>
+        <a href="#event-inquiry-form" class="btn" data-ei-occasion="rental">Request Rental</a>
       </article>
     </div>
   </div>
@@ -221,10 +221,12 @@
     <div class="section-head reveal">
       <span class="eyebrow">Event Inquiry</span>
       <h2>Tell Us About Your Group</h2>
-      <p>Share your preferred date, location, headcount, and event type so we can help you choose the right setup.</p>
+      <p>Pick what you're planning and we'll ask only what matters for it.</p>
     </div>
-    <div class="contact-form-embed reveal">
-      <iframe loading="lazy" src="https://translucent-punishment-2cb.notion.site/ebd//2ce37c41290981f59fffe9b835af2254" width="100%" height="1300" frameborder="0" allowfullscreen=""></iframe>
+    <div id="ei-root" class="ei-root">
+      <noscript>
+        <p class="ei-noscript">This form needs JavaScript. Reach us directly instead: West at <a href="tel:+17193575454">(719) 357-5454</a> or <a href="mailto:west@springspickleball.com">west@springspickleball.com</a>, East at <a href="tel:+17193575199">(719) 357-5199</a> or <a href="mailto:east@springspickleball.com">east@springspickleball.com</a>.</p>
+      </noscript>
     </div>
   </div>
 </section>
@@ -299,6 +301,7 @@
   </div>
 </div>
 
+<script src="event-inquiry.js" defer></script>
 <script src="main.js"></script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
