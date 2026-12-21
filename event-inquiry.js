@@ -56,7 +56,7 @@
         if (a.food === 'upgraded') est.notes.push("+ upgraded food: we'll quote this");
         break;
       case 'fundraiser':
-        if (a.extras) est.notes.push("+ extras: we'll quote this");
+        if (a.extras) est.notes.push('+ silent auction and sponsors: yours to add, your nonprofit keeps that revenue');
         break;
       case 'rental':
         if (a.discountGroup && a.discountGroup !== 'none') est.notes.push(`+ ${a.discountGroup} discount available, we'll confirm`);
@@ -1076,7 +1076,6 @@
     again.className = 'btn ei-again';
     again.textContent = 'Send another inquiry';
     again.addEventListener('click', () => {
-      submissionId = uuid();
       showForm();
       const r = $('input[name="occasion"]:checked') || $('input[name="occasion"]');
       r.focus();
@@ -1086,6 +1085,7 @@
     side.hidden = true;
     root.classList.add('is-done');
     form.after(doneEl);
+    submissionId = uuid(); // that id is used; anything sent from here on is a new inquiry
     scrollToForm();
     h.focus({ preventScroll: true });
   }
