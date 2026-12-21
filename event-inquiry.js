@@ -359,8 +359,8 @@
       </fieldset>
 
       <div class="ei-hp" aria-hidden="true">
-        <label for="ei-website">Website</label>
-        <input id="ei-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        <label for="ei-hp-field">Leave this field empty</label>
+        <input id="ei-hp-field" name="ei_hp_field" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
       </div>
 
       <fieldset class="ei-group" data-ei-shared="send" hidden disabled>
@@ -497,7 +497,7 @@
       phone: str('ei-phone'),
       referredBy: str('ei-ref') || null,
       newsOptIn: $('#ei-news').checked,
-      website: val('ei-website'),
+      website: val('ei-hp-field'), // the honeypot; sent to the server under the key `website`
     };
   }
 
@@ -1053,7 +1053,8 @@
       ['Courts', d.courts],
       ['Club', d.club],
       ['When', d.date],
-      ['Estimate', d.sub ? `${d.headline} (${d.sub.replace(/^At /, 'at ')})` : d.headline],
+      // Only a dollar amount is worth recapping; "Quote to follow" and the like are left out.
+      d.amount !== null ? ['Estimate', d.sub ? `${d.headline} (${d.sub.replace(/^At /, 'at ')})` : d.headline] : null,
       ['Contact', [s.email.toLowerCase(), s.phone].join(' · ')],
     ].filter((r) => r && r[1] && r[1] !== DASH);
     rows.forEach(([k, v]) => {
