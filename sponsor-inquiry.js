@@ -142,7 +142,7 @@
       if (totalCourts >= 3) {
         monthly('Multi-court discount (15%)', -pct15(west * rates.west + east * rates.east + eastChampionship * rates.eastChampionship));
       } else if (east + eastChampionship >= 1 && west >= 1) {
-        monthly('Multi-court discount (15%)', -pct15(west * rates.west));
+        monthly('Court at each club (15% off West)', -pct15(west * rates.west));
       }
 
       if (inq.events) {
@@ -409,6 +409,7 @@
       <div class="si-summary" id="si-summary">
         <p class="si-side-kicker">Your partnership</p>
         <div data-si-out="summary"></div>
+        <p class="si-sr" data-si-out="announce" aria-live="polite" aria-atomic="true"></p>
       </div>
     </aside>
   </div>`;
@@ -721,7 +722,7 @@
     if (!est.lines.length) return `${html}<p class="si-empty">Make a choice below and the lines and totals show here.</p>`;
     html += `<ul class="si-lines">${est.lines.map((l) =>
       `<li${l.cents < 0 ? ' class="is-credit"' : ''}><span class="si-line-label">${esc(l.label)}</span><span class="si-line-price">${money(l.cents)}${l.per === 'month' ? '<span class="si-per">/mo</span>' : ''}</span></li>`).join('')}</ul>`;
-    html += '<div class="si-totals" aria-live="polite" aria-atomic="true">';
+    html += '<div class="si-totals">';
     if (est.monthlyCents) html += `<p class="si-total"><span>About</span> <strong>${money(est.monthlyCents)}/month</strong></p>`;
     if (est.oneTimeCents) html += `<p class="si-total"><span>About</span> <strong>${money(est.oneTimeCents)}</strong> <span>one-time or per event</span></p>`;
     html += '</div>';
@@ -748,6 +749,12 @@
     const sum = $('[data-si-out="summary"]');
     const html = summaryHtml(s, est);
     if (sum.innerHTML !== html) sum.innerHTML = html;
+    // One persistent live node: its text changes, the node itself is never re-created.
+    const announce = $('[data-si-out="announce"]');
+    const said = s.doors.length && !has(s, 'unsure') && est.lines.length
+      ? [est.monthlyCents ? `About ${money(est.monthlyCents)} per month` : '', est.oneTimeCents ? `About ${money(est.oneTimeCents)} one-time or per event` : ''].filter(Boolean).join(', ')
+      : '';
+    if (announce.textContent !== said) announce.textContent = said;
     const line = $('[data-si-out="line"]');
     const lt = barLine(s, est);
     if (line.textContent !== lt) line.textContent = lt;
@@ -1025,6 +1032,13 @@
   if (fromLink && INTEREST_DOOR[fromLink]) selectDoor(INTEREST_DOOR[fromLink]);
 
   // Page cards quote the same "from" price; keep it honest once the founding rate ends.
+  // The ROI box quotes the named East court: founding price and sentence until the cutoff, regular price after.
+  document.querySelectorAll('[data-si-roi-price]').forEach((el) => {
+    el.textContent = `${money(isFounding() ? PRICES.courts.founding.east : PRICES.courts.regular.east)}/month`;
+  });
+  document.querySelectorAll('[data-si-roi-founding]').forEach((el) => {
+    el.hidden = !isFounding();
+  });
   document.querySelectorAll('[data-si-from-courts]').forEach((el) => {
     el.textContent = `From ${money(isFounding() ? PRICES.courts.founding.west : PRICES.courts.regular.west)}/month${isFounding() ? ' (founding rate)' : ''}`;
   });

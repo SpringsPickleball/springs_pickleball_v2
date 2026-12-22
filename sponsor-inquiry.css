@@ -418,6 +418,8 @@
 }
 
 /* Page: the four "Ways to partner" cards */
-.partnership-grid.partnership-grid-doors { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@media (max-width: 1000px) { .partnership-grid.partnership-grid-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .partnership-grid.partnership-grid-doors { grid-template-columns: 1fr; } .partnership-grid-doors .partner-card { min-height: 0; } }
+.partnership-grid.si-partnership-grid-doors { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .partnership-grid.si-partnership-grid-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .partnership-grid.si-partnership-grid-doors { grid-template-columns: 1fr; } .si-partnership-grid-doors .partner-card { min-height: 0; } }
+
+.si-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
