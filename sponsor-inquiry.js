@@ -881,7 +881,7 @@
     window.scrollTo({ top: y, behavior: prefersReduced() ? 'auto' : 'smooth' });
   }
 
-  // ---------- doors chosen from the page's "Ways to partner" cards ----------
+  // ---------- doors chosen from the page's menu buttons and "Not sure" link ----------
 
   const INTEREST_DOOR = {
     'Court Partnerships': 'courts', 'Tournament Sponsorship': 'events', 'Event Table Partnerships': 'events',
@@ -1031,15 +1031,64 @@
   const fromLink = new URLSearchParams(window.location.search).get('interest');
   if (fromLink && INTEREST_DOOR[fromLink]) selectDoor(INTEREST_DOOR[fromLink]);
 
-  // Page cards quote the same "from" price; keep it honest once the founding rate ends.
-  // The ROI box quotes the named East court: founding price and sentence until the cutoff, regular price after.
-  document.querySelectorAll('[data-si-roi-price]').forEach((el) => {
-    el.textContent = `${money(isFounding() ? PRICES.courts.founding.east : PRICES.courts.regular.east)}/month`;
-  });
-  document.querySelectorAll('[data-si-roi-founding]').forEach((el) => {
-    el.hidden = !isFounding();
-  });
-  document.querySelectorAll('[data-si-from-courts]').forEach((el) => {
-    el.textContent = `From ${money(isFounding() ? PRICES.courts.founding.west : PRICES.courts.regular.west)}/month${isFounding() ? ' (founding rate)' : ''}`;
-  });
+  // ---------- page: menu prices, hero line, pinned button ----------
+  // Everything the page quotes is written from PRICES and the clock above, so the page and the form cannot disagree.
+  // The static HTML carries today's founding prices as the no-JavaScript fallback.
+
+  function paintPage() {
+    const founding = isFounding();
+    const rates = founding ? PRICES.courts.founding : PRICES.courts.regular;
+    document.querySelectorAll('[data-si-court]').forEach((el) => { el.textContent = money(rates[el.dataset.siCourt]); });
+    document.querySelectorAll('[data-si-was]').forEach((el) => { el.textContent = money(PRICES.courts.regular[el.dataset.siWas]); });
+    document.querySelectorAll('[data-si-price]').forEach((el) => {
+      const cents = el.dataset.siPrice.split('.').reduce((o, k) => (o ? o[k] : undefined), PRICES);
+      if (typeof cents === 'number') el.textContent = money(cents);
+    });
+    document.querySelectorAll('[data-si-founding-only]').forEach((el) => { el.hidden = !founding; });
+    document.querySelectorAll('[data-si-hero-line]').forEach((el) => {
+      el.textContent = `Name a court from ${money(rates.west)}/month.${founding ? ' Founding rates end February 28, 2027.' : ''}`;
+    });
+  }
+  paintPage();
+
+  // The pinned "Build your package" button: bottom of the screen on phones, top right otherwise. It steps aside while the
+  // form section (and so the form's own pinned summary bar) is on screen, and while the hero's own button is.
+  const pin = document.createElement('a');
+  pin.className = 'btn btn-accent si-pin is-away';
+  pin.href = '#form';
+  pin.textContent = 'Build your package';
+  pin.setAttribute('data-sponsor-event', 'sponsor_pinned_cta_click');
+  document.body.appendChild(pin);
+
+  let watch = null;
+  const covering = new Set();
+  const targets = [document.getElementById('form'), side, document.querySelector('[data-si-hero-cta]')].filter(Boolean);
+  /** Watch the targets against the part of the screen the sticky header and the phone dock leave free. */
+  function watchTargets(top, bottom) {
+    if (!('IntersectionObserver' in window)) { pin.classList.remove('is-away'); return; }
+    if (watch) watch.disconnect();
+    covering.clear();
+    watch = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) covering.add(en.target); else covering.delete(en.target); });
+      pin.classList.toggle('is-away', covering.size > 0);
+    }, { rootMargin: `-${top}px 0px -${bottom}px 0px` });
+    targets.forEach((el) => watch.observe(el));
+  }
+
+  let seen = '';
+  function measurePage() {
+    const header = document.querySelector('.site-header');
+    const sub = document.querySelector('.sponsor-jump-nav');
+    const dock = document.querySelector('.mobile-book-bar');
+    const subSticks = sub && getComputedStyle(sub).position === 'sticky';
+    const stick = (header ? header.offsetHeight : 0) + (subSticks ? sub.offsetHeight : 0);
+    const dockH = dock && getComputedStyle(dock).display !== 'none' ? dock.offsetHeight : 0;
+    document.documentElement.style.setProperty('--si-stick', `${stick}px`);
+    pin.style.setProperty('--si-pin-top', `${stick + 16}px`);
+    pin.style.setProperty('--si-pin-bottom', `${dockH + 12}px`);
+    if (`${stick}/${dockH}` !== seen) { seen = `${stick}/${dockH}`; watchTargets(stick, dockH); }
+  }
+  measurePage();
+  window.addEventListener('resize', measurePage, { passive: true });
+  window.addEventListener('load', measurePage);
 })();
