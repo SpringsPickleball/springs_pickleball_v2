@@ -37,6 +37,7 @@
       paddleUps: { supporting: 150000, title: 400000 },
       moneyball: { prize: 150000, title: 300000 },
       leagues: { one: 75000, season: 300000 },
+      pcol: { division: 75000, title: 350000 },
     },
     bundleSaving: 100000,
     addons: { pass: 10000, freeIntro: 30000, paddleSet: 50000, email: 50000, livestream: 50000, screens: 25000 },
@@ -100,6 +101,11 @@
       bullets: ['Six-week leagues with the same teams every week', 'One league, or every league in a season'],
       opts: [{ v: 'one', label: 'One 6-week league' }, { v: 'season', label: 'Every league in a season' }],
     },
+    {
+      key: 'pcol', title: 'PCOL', sub: 'per season',
+      bullets: ['A team league: 191 players on 24 teams last season', 'Its own site, weekly standings posts and league emails'],
+      opts: [{ v: 'division', label: 'Division sponsor' }, { v: 'title', label: 'Title' }],
+    },
   ];
 
   const COURT_COPY = [
@@ -159,10 +165,11 @@
         if (count >= 6) once('Season pass (15%)', -pct15(discountable));
       }
 
-      const { paddleUps, moneyball, leagues } = inq.series;
+      const { paddleUps, moneyball, leagues, pcol } = inq.series;
       if (paddleUps) once(`Paddle Ups, ${paddleUps === 'title' ? 'title' : 'supporting'} sponsor`, PRICES.series.paddleUps[paddleUps]);
       if (moneyball) once(`Moneyball, ${moneyball === 'title' ? 'title' : 'prize partner'}`, PRICES.series.moneyball[moneyball]);
       if (leagues) once(leagues === 'season' ? 'Leagues, every league in a season' : 'Leagues, one 6-week league', PRICES.series.leagues[leagues]);
+      if (pcol) once(`PCOL, ${pcol} sponsor`, PRICES.series.pcol[pcol]);
       if (paddleUps === 'title' && leagues === 'season') once('Bundle saving', -PRICES.bundleSaving);
 
       const a = inq.addons;
@@ -490,7 +497,7 @@
       count: stepVal('count'),
       interests: many('interest'),
       exclusivity: !!$('#si-excl').checked && level !== 'title',
-      series: { paddleUps: pick('paddleUps') || null, moneyball: pick('moneyball') || null, leagues: pick('leagues') || null },
+      series: { paddleUps: pick('paddleUps') || null, moneyball: pick('moneyball') || null, leagues: pick('leagues') || null, pcol: pick('pcol') || null },
       addons: {
         passes: stepVal('passes'),
         freeIntro: $('#si-freeintro').checked,
@@ -527,7 +534,7 @@
       doors: s.doors,
       courts: has(s, 'courts') ? s.courts : { west: 0, east: 0, eastChampionship: 0 },
       events: has(s, 'events') && s.level ? { level: s.level, count: s.count, exclusivity: s.exclusivity } : null,
-      series: has(s, 'series') ? s.series : { paddleUps: null, moneyball: null, leagues: null },
+      series: has(s, 'series') ? s.series : { paddleUps: null, moneyball: null, leagues: null, pcol: null },
       addons: real.length ? s.addons : { passes: 0, freeIntro: false, paddleSet: false, emails: 0, livestreams: 0, screens: 0 },
     });
   }
@@ -543,7 +550,7 @@
     };
     if (has(s, 'courts')) body.courts = { west: s.courts.west, east: s.courts.east, eastChampionship: s.courts.eastChampionship };
     if (has(s, 'events')) body.events = { level: s.level, count: s.count, interests: s.interests, exclusivity: s.exclusivity };
-    if (has(s, 'series')) body.series = { paddleUps: s.series.paddleUps, moneyball: s.series.moneyball, leagues: s.series.leagues };
+    if (has(s, 'series')) body.series = { paddleUps: s.series.paddleUps, moneyball: s.series.moneyball, leagues: s.series.leagues, pcol: s.series.pcol };
     if (real.length) body.addons = { ...s.addons };
     if (has(s, 'unsure')) { body.goals = s.goals; body.budget = s.budget; }
     body.company = s.company;
@@ -576,7 +583,7 @@
     if (!s.doors.length) e.doors = "Pick what you're interested in.";
     if (has(s, 'courts') && s.courts.west + s.courts.east + s.courts.eastChampionship === 0) e.courts = 'Pick at least one court.';
     if (has(s, 'events') && !s.level) e.level = 'Pick an event level.';
-    if (has(s, 'series') && !s.series.paddleUps && !s.series.moneyball && !s.series.leagues) e.series = 'Pick at least one series.';
+    if (has(s, 'series') && !s.series.paddleUps && !s.series.moneyball && !s.series.leagues && !s.series.pcol) e.series = 'Pick at least one series.';
     if (has(s, 'unsure')) {
       if (!s.goals.length) e.goals = 'Pick at least one goal.';
       if (!s.budget) e.budget = 'Pick a budget range.';
