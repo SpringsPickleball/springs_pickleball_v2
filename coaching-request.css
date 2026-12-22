@@ -333,3 +333,18 @@
 @media (prefers-reduced-motion: reduce) {
   .cr-root *, .cr-root *::before, .cr-root *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Coaching videos (Instagram reels row on instructors.html) ---------- */
+.cr-reel-row {
+  display: flex; gap: 1.25rem; margin: 0; padding: 0.25rem 0.25rem 1rem; list-style: none;
+  overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+}
+.cr-reel-row:focus-visible { outline: 3px solid var(--accent, #0b5cab); outline-offset: 4px; }
+.cr-reel { flex: 0 0 min(326px, 82vw); scroll-snap-align: start; display: flex; flex-direction: column; gap: 0.6rem; }
+.cr-reel iframe {
+  width: 100%; height: 580px; border: 1px solid #dfe6ea; border-radius: 14px; background: #fff;
+  box-shadow: 0 6px 18px rgba(7, 24, 38, 0.07);
+}
+.cr-reel-link { font-weight: 700; color: inherit; text-decoration: none; }
+.cr-reel-link:hover, .cr-reel-link:focus-visible { text-decoration: underline; }
+.cr-reels-more { margin-top: 1.25rem; text-align: center; }
