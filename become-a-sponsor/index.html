@@ -80,6 +80,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700;800;900&family=Mulish:wght@400;500;600;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700;800;900&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/sponsor-inquiry.css">
 <!-- PostHog analytics -->
 <script>
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="Ai Ri init Vi Yi Rr zi Gi Zi capture calculateEventProperties en register register_once register_for_session unregister unregister_for_session sn getFeatureFlag getFeatureFlagPayload getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync an identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty rn Ki createPersonProfile setInternalOrTestUser nn $i hn opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Xi debug Mr tn getPageViewId captureTraceFeedback captureTraceMetric Di".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -268,13 +269,11 @@
         <h2>Ways to partner</h2>
         <p>We don't sell ad space. We build partnerships. Here's the menu - and we'll customize from there.</p>
       </div>
-      <div class="partnership-grid reveal-stagger">
-        <a class="partner-card" href="#form" data-interest="Court Partnerships" data-sponsor-event="sponsor_card_click"><span class="card-icon" aria-hidden="true">🏟️</span><h3>Court Partnerships - Year-Round</h3><p>Your brand on a court. Seen by every player, every day. Includes signage, digital, memberships, and event integration.</p><p class="price-line">From $5,000/yr (West) to $35,000/yr (Founding Partner - both facilities, full naming rights).</p></a>
-        <a class="partner-card" href="#form" data-interest="Tournament Sponsorship" data-sponsor-event="sponsor_card_click"><span class="card-icon" aria-hidden="true">🏆</span><h3>Tournament Sponsorship</h3><p>High-energy events with players, spectators, livestream, and social coverage. Title sponsor down to Bronze.</p><p class="price-line">From $250 to $15,000 per event.</p></a>
-        <a class="partner-card" href="#form" data-interest="Event Table Partnerships" data-sponsor-event="sponsor_card_click"><span class="card-icon" aria-hidden="true">🪑</span><h3>Event Table Partnerships</h3><p>Direct, face-to-face conversations with players at tournaments, socials, and Picklefest.</p><p class="price-line">Bronze $250 · Silver $500 · Gold $800. Season package = 15% off.</p></a>
-        <a class="partner-card" href="#form" data-interest="Paddle Ups, Money Ball & Leagues" data-sponsor-event="sponsor_card_click"><span class="card-icon" aria-hidden="true">🔄</span><h3>Paddle Ups, Money Ball &amp; Leagues</h3><p>Recurring weekly exposure with the same engaged core of players.</p><p class="price-line">From $1,500 per 6-month season.</p></a>
-        <a class="partner-card" href="#form" data-interest="Picklefest & Fundraisers" data-sponsor-event="sponsor_card_click"><span class="card-icon" aria-hidden="true">🎉</span><h3>Picklefest &amp; Fundraisers</h3><p>Festival-style community events with massive reach and emotional brand alignment. Custom packaging.</p></a>
-        <a class="partner-card" href="#form" data-interest="Category Exclusivity" data-sponsor-event="sponsor_card_click"><span class="card-icon" aria-hidden="true">🔒</span><h3>Category Exclusivity</h3><p>Want to be the only mortgage broker, chiropractor, or restaurant in the room? Add-on available. First-come, first-served.</p></a>
+      <div class="partnership-grid partnership-grid-doors reveal-stagger">
+        <a class="partner-card" href="#form" data-door="courts" data-interest="Court Partnerships" data-sponsor-event="sponsor_card_click"><span class="card-icon" aria-hidden="true">🏟️</span><h3>Name a court</h3><p>Your name on a court for a year: the court sign, tournament brackets, venue TV screens and that court's livestream title.</p><p class="price-line"><span data-si-from-courts>From $300/month (founding rate)</span></p></a>
+        <a class="partner-card" href="#form" data-door="events" data-interest="Tournament Sponsorship" data-sponsor-event="sponsor_card_click"><span class="card-icon" aria-hidden="true">🏆</span><h3>Be at our events</h3><p>A table, a banner or the title at tournaments, Picklefest, fundraisers and socials. Face to face with 100-300 players.</p><p class="price-line">From $250 per event. Six or more events = 15% off.</p></a>
+        <a class="partner-card" href="#form" data-door="series" data-interest="Paddle Ups, Money Ball & Leagues" data-sponsor-event="sponsor_card_click"><span class="card-icon" aria-hidden="true">🔄</span><h3>Own a series</h3><p>Your name on something that happens every week: Paddle Ups, Moneyball or Leagues. The same engaged core of players, week after week.</p><p class="price-line">From $750.</p></a>
+        <a class="partner-card" href="#form" data-door="unsure" data-interest="Not Sure Yet" data-sponsor-event="sponsor_card_click"><span class="card-icon" aria-hidden="true">🧭</span><h3>Not sure yet</h3><p>Tell us your goal and budget and we'll recommend a fit.</p><p class="price-line">No estimate, just a conversation.</p></a>
       </div>
     </div>
   </section>
@@ -294,8 +293,8 @@
           <li>A relationship - not an ad</li>
         </ul>
         <div class="roi-boxes">
-          <div class="roi-box"><h3>Event Table Bronze: $250</h3><p>= $0.83-$2.50 per attendee reached, <strong>in person</strong>.</p><p>Compare to $5-$15 per click on digital, with zero conversation.</p></div>
-          <div class="roi-box"><h3>Court Partner: $1,000/month</h3><p>Includes <strong>$7,172 in direct value</strong> (4 memberships + paddles + gear).</p><p>Net brand-exposure cost: <strong>~$400/month</strong> for daily exposure to every player who walks in.</p></div>
+          <div class="roi-box"><h3>Event table: $250</h3><p>= $0.83-$2.50 per attendee reached, <strong>in person</strong>.</p><p>Compare to $5-$15 per click on digital, with zero conversation.</p></div>
+          <div class="roi-box"><h3>Named East court: $400/month</h3><p>Your name on the court sign, tournament brackets, venue screens and that court's livestream, every day for a year.</p><p>Founding rate through February 28, 2027.</p></div>
         </div>
       </div>
     </div>
@@ -308,7 +307,7 @@
         <h2>How it works</h2>
       </div>
       <div class="process-grid reveal-stagger">
-        <div class="process-step"><span>1</span><h3>Tell us what you want.</h3><p>Fill out the form below - takes 3 minutes.</p></div>
+        <div class="process-step"><span>1</span><h3>Tell us what you want.</h3><p>Fill out the form below - takes about 2 minutes.</p></div>
         <div class="process-step"><span>2</span><h3>15-minute call.</h3><p>We learn your goals. You see if there's a fit.</p></div>
         <div class="process-step"><span>3</span><h3>Custom proposal.</h3><p>Built around your goals, not a one-size template.</p></div>
         <div class="process-step"><span>4</span><h3>Activate.</h3><p>We design signage, schedule digital, set up activations. You show up.</p></div>
@@ -323,8 +322,10 @@
         <h2>Ready? Let's talk.</h2>
         <p>Table space and court slots are limited. Category exclusivity goes to whoever asks first.</p>
       </div>
-      <div class="contact-form-embed reveal">
-        <iframe loading="lazy" title="Sponsorship inquiry form" src="https://translucent-punishment-2cb.notion.site/ebd//36437c4129098075b1eeec6118161fb7" width="100%" height="600" frameborder="0" allowfullscreen=""></iframe>
+      <div id="si-root" class="si-root">
+        <noscript>
+          <p class="si-noscript">This form needs JavaScript. Reach us directly instead: Nico at <a href="mailto:nico@springspickleball.com">nico@springspickleball.com</a> or <a href="tel:17199644748">719-964-4748</a>, or Susie at <a href="mailto:susie@springspickleball.com">susie@springspickleball.com</a> or <a href="tel:17192433614">719-243-3614</a>.</p>
+        </noscript>
       </div>
     </div>
   </section>
@@ -396,6 +397,7 @@
 </div>
 
 <script src="/main.js"></script>
+<script src="/sponsor-inquiry.js" defer></script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
