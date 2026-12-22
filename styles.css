@@ -4482,3 +4482,14 @@ section.block.alt { background: #f7faf3; border-top: 1px solid #e4ecd9; border-b
 @media (prefers-reduced-motion: reduce) {
   .ei-root *, .ei-root *::before, .ei-root *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Home: latest Instagram posts (profile embed) ---------- */
+.ig-feed-frame {
+  position: relative; max-width: 720px; margin: 0 auto;
+  /* Instagram's profile embed is a header + two rows of three square posts + a footer */
+  padding-bottom: min(calc(66.67% + 224px), 704px);
+  border: 1px solid #dfe6ea; border-radius: 14px; overflow: hidden; background: #fff;
+  box-shadow: 0 6px 18px rgba(7, 24, 38, 0.07);
+}
+.ig-feed-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ig-feed-more { margin-top: 1.5rem; text-align: center; }
