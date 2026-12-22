@@ -1908,6 +1908,38 @@ section.block.alt { background: #f7faf3; border-top: 1px solid #e4ecd9; border-b
   padding: 0.72rem 1rem;
 }
 
+/* Add to calendar (add-to-calendar.js) */
+.add-cal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+}
+.add-cal-toggle {
+  background: none;
+  border: 0;
+  padding: 0.35rem 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.add-cal-toggle:hover { color: var(--accent-dark); }
+.add-cal-options { display: inline-flex; gap: 0.9rem; }
+.add-cal-options[hidden] { display: none; }
+.add-cal-options a {
+  padding: 0.35rem 0;
+  color: var(--black);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.add-cal-options a:hover { color: var(--accent); }
+
 @media (max-width: 900px) {
   .event-card-featured {
     grid-template-columns: 1fr;
