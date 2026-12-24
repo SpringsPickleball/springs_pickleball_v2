@@ -31,11 +31,13 @@
     guestsPerCourtMax: 5, // most courts: 5 players per court
     maxClubCourts: 11,
     partyHours: 2,
+    introCoach: 100, // flat add-on: a coach runs an intro-to-pickleball lesson
   });
 
   const NOTE_FULL_CLUB = "A group this size is a full-club event. We'll plan the courts with you.";
   const NOTE_MULTI_DAY = "Multi-day buyouts run as low as $25 per court-hour. We'll send a quote.";
   const NOTE_SHARE = '30 guests unlocks the 30% share.';
+  const NOTE_COACH = '+ intro to pickleball lesson with a coach: $100';
 
   /** Same shape and values as estimateFor() in the Marketing app. `answers` includes `occasion`. */
   function estimate(answers, guests) {
@@ -46,13 +48,14 @@
       courtsMin: null, courtsMax: null, hours: null, shareBack: null, notes: [],
     };
 
-    // Add-on lines. None of these change the total.
+    // Add-on lines. Only the intro lesson coach changes the total (added once the package total is known).
     switch (a.occasion) {
       case 'birthday':
-        if (a.coach) est.notes.push("+ coach: we'll quote this");
+        if (a.coach) est.notes.push(NOTE_COACH);
         if (a.barDrinks) est.notes.push("+ bar drinks: we'll quote this");
         break;
       case 'corporate':
+        if (a.coach) est.notes.push(NOTE_COACH);
         if (a.food === 'upgraded') est.notes.push("+ upgraded food: we'll quote this");
         break;
       case 'fundraiser':
@@ -133,6 +136,7 @@
       default:
         break;
     }
+    if ((a.occasion === 'birthday' || a.occasion === 'corporate') && a.coach && est.total !== null) est.total += PRICING.introCoach;
     return est;
   }
 
@@ -220,12 +224,13 @@
         ${field('ei-age', 'answers.age', 'age', 'Turning what age?', { optional: true, cls: 'ei-narrow' })}
       </div>
       <div data-ei-slot></div>
-      ${chips('answers.addons', 'Add-ons', [['coach', 'yes', 'Add a coach to run games'], ['barDrinks', 'yes', 'Bar drinks for the adults']], { type: 'checkbox', optional: true })}`,
+      ${chips('answers.addons', 'Add-ons', [['coach', 'yes', 'Intro to pickleball lesson with a coach (+$100)'], ['barDrinks', 'yes', 'Bar drinks for the adults']], { type: 'checkbox', optional: true })}`,
     corporate: `
       ${field('ei-company', 'answers.company', 'company', 'Company name', { ac: 'organization' })}
       <div data-ei-slot></div>
       ${chips('answers.teamBuilding', 'Team-building run by us, or just courts?', [['teamBuilding', 'run', 'Run it for us'], ['teamBuilding', 'courts', 'Just the courts']])}
-      ${chips('answers.food', 'Food', [['food', 'pizza', 'Pizza package'], ['food', 'upgraded', 'Upgraded food'], ['food', 'outside', 'Outside catering']])}`,
+      ${chips('answers.food', 'Food', [['food', 'pizza', 'Pizza package'], ['food', 'upgraded', 'Upgraded food'], ['food', 'outside', 'Outside catering']])}
+      ${chips('answers.addons', 'Add-ons', [['coach', 'yes', 'Intro to pickleball lesson with a coach (+$100)']], { type: 'checkbox', optional: true })}`,
     fundraiser: `
       ${field('ei-nonprofit', 'answers.nonprofit', 'nonprofit', 'Nonprofit name', { ac: 'organization' })}
       <div data-ei-slot></div>
@@ -236,7 +241,7 @@
         ${stepper('ei-courts', 'answers.courts', 'courts', 'How many courts?', { min: 1, max: 19, step: 1, value: 2, less: 'Fewer courts', more: 'More courts' })}
         ${stepper('ei-hours', 'answers.hoursPerDay', 'hoursPerDay', 'Hours per day', { min: 1, max: 14, step: 0.5, value: 2, less: 'Fewer hours', more: 'More hours' })}
       </div>
-      <p class="ei-hint ei-hint-block">Minimum booking is 2 courts for 2 hours ($200).</p>
+      <p class="ei-hint ei-hint-block">Minimum booking is 2 courts for 2 hours ($200). Paddle and ball rentals are included, plus the Patio or event space for an hour longer than your courts.</p>
       ${chips('answers.multiDay', 'One day or more?', [['multiDay', 'one', 'One day', true], ['multiDay', 'multi', 'Multi-day']])}
       <fieldset class="ei-group ei-sub" data-ei-sub="days" hidden disabled>
         ${stepper('ei-days', 'answers.days', 'days', 'How many days?', { min: 2, max: 7, step: 1, value: 2, less: 'Fewer days', more: 'More days' })}
@@ -461,7 +466,8 @@
 
   function readState() {
     const pick = (name) => { const el = form.querySelector(`input[name="${name}"]:checked`); return el ? el.value : null; };
-    const on = (name) => !!form.querySelector(`input[name="${name}"]:checked`);
+    // Birthday and corporate each have a "coach" box; only the one on screen counts.
+    const on = (name) => Array.from(form.querySelectorAll(`input[name="${name}"]:checked`)).some(isShown);
     const val = (id) => document.getElementById(id).value;
     const str = (id) => val(id).trim();
     const num = (id) => { const s = val(id).trim(); return s === '' ? null : Number(s); };
@@ -469,7 +475,7 @@
     let answers = null;
     switch (occasion) {
       case 'birthday': answers = { occasion, honoree: str('ei-honoree'), age: str('ei-age'), coach: on('coach'), barDrinks: on('barDrinks') }; break;
-      case 'corporate': answers = { occasion, company: str('ei-company'), teamBuilding: pick('teamBuilding'), food: pick('food') }; break;
+      case 'corporate': answers = { occasion, company: str('ei-company'), teamBuilding: pick('teamBuilding'), food: pick('food'), coach: on('coach') }; break;
       case 'fundraiser': answers = { occasion, nonprofit: str('ei-nonprofit'), format: pick('format'), extras: on('extras') }; break;
       case 'rental': {
         const multiDay = pick('multiDay') === 'multi';
@@ -721,6 +727,7 @@
     }
 
     if (est.package === 'party' && est.total !== null) d.notes.unshift('2 hours of courts, 3 hours of party room.');
+    if (est.package === 'rental' && est.hours) d.notes.unshift(`Paddle and ball rentals included. Patio or event space for ${est.hours + 1} hours${a.occasion === 'rental' && a.multiDay ? ' a day' : ''}.`);
     if (s.occasion === 'corporate' && a.food === 'outside') d.notes.unshift('Outside catering books as a court rental.');
     if (s.occasion === 'rental' && (a.courts < PRICING.rentalMinCourts || a.hoursPerDay < PRICING.rentalMinHours)) d.notes.unshift('Priced at the 2-court, 2-hour minimum.');
 
