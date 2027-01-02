@@ -4525,3 +4525,59 @@ section.block.alt { background: #f7faf3; border-top: 1px solid #e4ecd9; border-b
 }
 .ig-feed-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .ig-feed-more { margin-top: 1.5rem; text-align: center; }
+
+/* ---------- Themed event bands: Winter Classic and PCOL ---------- */
+.event-band { position: relative; overflow: hidden; color: var(--white); }
+.event-band[hidden] { display: none; }
+.event-band-grid { position: relative; z-index: 1; display: grid; gap: 3rem; align-items: center; }
+.event-band h2 { color: var(--white); font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1; margin: 0 0 1rem; }
+.event-band-copy > p { max-width: 54ch; margin-bottom: 1.1rem; }
+.event-band-copy .event-band-date { font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; margin-bottom: 0.6rem; }
+.event-band ul { list-style: none; margin: 0 0 1.6rem; padding: 0; }
+.event-band li { padding: 0.5rem 0; border-top: 1px solid rgba(255, 255, 255, 0.22); font-weight: 700; }
+.event-band li:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
+.event-band a:focus-visible, .wc-controls button:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+
+.wc-band { background: linear-gradient(180deg, #071b3a 0%, #123f73 62%, #4f86b8 100%); padding: 5rem 0 9rem; }
+.wc-band .event-band-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+.wc-band .event-band-date { color: #bfe0fa; }
+.wc-band .event-band-copy .event-band-note { margin: 1rem 0 0; font-size: 0.95rem; }
+.wc-drift { position: absolute; left: 0; bottom: -1px; width: 100%; height: 90px; }
+.wc-trailer { position: relative; border-radius: 10px; overflow: hidden; background: #071b3a; box-shadow: 0 18px 44px rgba(3, 14, 32, 0.5); }
+.wc-trailer video { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 606; }
+.wc-controls { display: flex; justify-content: flex-end; gap: 0.5rem; padding: 0.6rem; }
+.wc-controls[hidden] { display: none; }
+.wc-controls button {
+  min-height: 44px; padding: 0.4rem 1rem; border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 8px;
+  background: transparent; color: var(--white); font-family: var(--font-head); font-weight: 700; font-size: 0.95rem; cursor: pointer;
+}
+.wc-controls button:hover { background: var(--white); color: #071b3a; }
+
+.pcol-band { background: linear-gradient(180deg, #241c46 0%, #4b2a58 45%, #a34d4b 78%, #e08a4a 100%); padding: 5rem 0 4.5rem; }
+.pcol-band .event-band-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+.pcol-ridges { position: absolute; left: 0; bottom: 0; width: 100%; height: 75%; }
+.pcol-band .event-band-date { color: #ffc98f; }
+.pcol-logo { width: 104px; height: auto; margin-bottom: 1rem; }
+.pcol-pip { width: min(100%, 430px); height: auto; justify-self: center; }
+/* Pip stands on the top edge of the photo row */
+.pcol-band .event-band-grid { z-index: 2; align-items: end; }
+.pcol-band .event-band-copy { padding-bottom: 2.75rem; }
+.pcol-pip { margin-bottom: -1.25rem; }
+.pcol-photos { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.pcol-photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; }
+.pcol-band .btn { background: #ffa94d; color: #1d1838; }
+.pcol-band .btn:hover { background: #ffc07a; }
+.event-band-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.event-band-link { color: var(--white); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; padding: 0.5rem 0; }
+.event-band-link:hover { color: #ffc98f; }
+
+@media (max-width: 860px) {
+  .wc-band .event-band-grid, .pcol-band .event-band-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .wc-band { padding: 3.5rem 0 7rem; }
+  .wc-trailer { order: -1; }
+  .pcol-band { padding: 3.5rem 0 2.5rem; }
+  .pcol-band .event-band-grid { gap: 1.25rem; }
+  .pcol-band .event-band-copy { padding-bottom: 0; }
+  .pcol-photos { grid-template-columns: minmax(0, 1fr); }
+  .pcol-pip { width: min(62%, 260px); }
+}
