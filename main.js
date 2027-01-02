@@ -670,17 +670,35 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// Seasonal holiday theme (snow, string lights). Loads holiday.js only from
-// Dec 1 through Jan 1, so it switches itself off. Preview with ?holiday=on.
-(() => {
-  const me = document.currentScript;
-  if (!me) return;
-  const now = new Date();
-  const inSeason = now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() === 1);
-  const override = new URLSearchParams(window.location.search).get('holiday');
-  if (override === 'off' || (!inSeason && override !== 'on')) return;
-  const s = document.createElement('script');
-  s.src = new URL('holiday.js', me.src).href;
-  s.defer = true;
-  document.head.appendChild(s);
-})();
+// Winter Classic trailer: loops silently while on screen, with Pause and Sound buttons.
+// Visitors who prefer reduced motion get the poster until they press Play.
+document.querySelectorAll('.wc-trailer').forEach(box => {
+  const video = box.querySelector('video');
+  const bar = box.querySelector('.wc-controls');
+  const toggle = box.querySelector('.wc-toggle');
+  const sound = box.querySelector('.wc-sound');
+  if (!video || !bar || !('IntersectionObserver' in window)) return;
+  let wanted = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const label = () => {
+    toggle.textContent = video.paused ? 'Play' : 'Pause';
+    sound.textContent = video.muted ? 'Sound on' : 'Sound off';
+  };
+  const start = () => video.play().catch(label);
+  video.controls = false;
+  video.muted = true;
+  bar.hidden = false;
+  ['play', 'pause', 'volumechange'].forEach(name => video.addEventListener(name, label));
+  toggle.addEventListener('click', () => {
+    wanted = video.paused;
+    if (wanted) start(); else video.pause();
+  });
+  sound.addEventListener('click', () => {
+    video.muted = !video.muted;
+    if (!video.muted) { wanted = true; start(); }
+  });
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) video.pause();
+    else if (wanted) start();
+  }, { threshold: 0.25 }).observe(video);
+  label();
+});
